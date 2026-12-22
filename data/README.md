@@ -1,13 +1,13 @@
 # data/
 
-Public documents StudyBuddy will read from Day 8 onwards.
+Public study documents for StudyBuddy to use from Day 8 onwards.
 
-| File | Source | Licence |
+| File | Source | Text licence |
 |---|---|---|
-| generative-ai.pdf | Original StudyBuddy introductory reading guide; references [Wikipedia: Generative AI](https://en.wikipedia.org/wiki/Generative_artificial_intelligence) | Original study guide |
-| large-language-model.pdf | Original StudyBuddy introductory reading guide; references [Wikipedia: Large language model](https://en.wikipedia.org/wiki/Large_language_model) | Original study guide |
-| transformer.pdf | Original StudyBuddy introductory reading guide; references [Wikipedia: Transformer](https://en.wikipedia.org/wiki/Transformer_(deep_learning)) | Original study guide |
+| [generative-ai.pdf](generative-ai.pdf) | [Wikipedia: Generative AI](https://en.wikipedia.org/wiki/Generative_AI) | CC BY-SA 4.0 |
+| [large-language-model.pdf](large-language-model.pdf) | [Wikipedia: Large language model](https://en.wikipedia.org/wiki/Large_language_model) | CC BY-SA 4.0 |
+| [transformer.pdf](transformer.pdf) | [Wikipedia: Transformer (deep learning)](https://en.wikipedia.org/wiki/Transformer_(deep_learning)) | CC BY-SA 4.0 |
 
-These PDFs are StudyBuddy-written summaries with public source links, not Wikipedia PDF exports. They are different from the reference repository's documents.
+Credit: Wikipedia contributors. Text licence: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Images may have separate licences; consult the original article and image pages.
 
-Also worth reading (link only, not uploaded): "Attention Is All You Need" (Vaswani et al., 2017), https://arxiv.org/abs/1706.03762.
+Additional reading (link only): [Attention Is All You Need](https://arxiv.org/abs/1706.03762).
