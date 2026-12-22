@@ -17,9 +17,9 @@ An autoregressive LLM generates text by predicting one token at a time. Pre-trai
 ## Same question, asked twice
 Prompt: Give me three creative names for an AI learning assistant.
 
-- Response 1: Pending experiment.
-- Response 2: Pending experiment.
-- Comparison: Pending.
+- Response 1: Learnova, Mentora AI, CurioMind.
+- Response 2: Learnova AI, Mentora AI, CogniBloom.
+- Comparison: Mentora AI appeared in both responses. Learnova appeared in both with a slight naming variation, while CurioMind changed to CogniBloom. The second response also included taglines. Both recommended Learnova. This shows how probabilistic token generation can produce different responses to the same prompt.
 
 ## Hallucination test
 Prompt: What technical events were held at RGMCET Nandyal on December 18, 2026? Give sources.
