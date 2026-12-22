@@ -1,0 +1,166 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 2 /Kids [6 0 R 8 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Length 3257 >>
+stream
+BT
+/F2 20 Tf
+1 0 0 1 52 760 Tm
+(Transformer Architecture) Tj
+/F1 10 Tf
+1 0 0 1 52 734 Tm
+(StudyBuddy | Reading 3 of 3) Tj
+/F1 9 Tf
+1 0 0 1 52 718 Tm
+(Original StudyBuddy study guide | Prepared 22 December 2026) Tj
+/F2 14 Tf
+1 0 0 1 52 693 Tm
+(What is a transformer?) Tj
+/F1 10 Tf
+1 0 0 1 52 673 Tm
+(A transformer is a neural network architecture introduced in the 2017 research paper) Tj
+/F1 10 Tf
+1 0 0 1 52 657 Tm
+(Attention Is All You Need. Transformers are widely used in modern language modeling.) Tj
+/F1 10 Tf
+1 0 0 1 52 635 Tm
+(The architecture uses attention mechanisms to combine information across tokens, rather than) Tj
+/F1 10 Tf
+1 0 0 1 52 619 Tm
+(relying solely on sequential recurrent processing.) Tj
+/F2 14 Tf
+1 0 0 1 52 592 Tm
+(Tokens and embeddings) Tj
+/F1 10 Tf
+1 0 0 1 52 572 Tm
+(Input text is broken into tokens. Each token is mapped to a vector representation called an) Tj
+/F1 10 Tf
+1 0 0 1 52 556 Tm
+(embedding. Position information helps the system understand ordering.) Tj
+/F1 10 Tf
+1 0 0 1 52 534 Tm
+(During processing, learned transformations create contextual representations of tokens. The) Tj
+/F1 10 Tf
+1 0 0 1 52 518 Tm
+(meaning of a word can depend strongly on surrounding text.) Tj
+/F2 14 Tf
+1 0 0 1 52 491 Tm
+(Self-attention) Tj
+/F1 10 Tf
+1 0 0 1 52 471 Tm
+(Self-attention lets a token representation consider other tokens in a sequence. Query, key,) Tj
+/F1 10 Tf
+1 0 0 1 52 455 Tm
+(and value vectors are used to calculate how different positions contribute to each other.) Tj
+/F1 10 Tf
+1 0 0 1 52 433 Tm
+(For example, in the sentence 'The student opened her notebook because she wanted to revise,') Tj
+/F1 10 Tf
+1 0 0 1 52 417 Tm
+(attention can help relate 'she' to the student. Attention patterns alone are not a complete) Tj
+/F1 10 Tf
+1 0 0 1 52 401 Tm
+(explanation of model behavior.) Tj
+/F2 14 Tf
+1 0 0 1 52 374 Tm
+(Layers and model types) Tj
+/F1 10 Tf
+1 0 0 1 52 354 Tm
+(Transformer networks stack attention, feed-forward operations, residual connections, and) Tj
+/F1 10 Tf
+1 0 0 1 52 338 Tm
+(normalization. Training adjusts parameters to reduce prediction errors.) Tj
+/F1 10 Tf
+1 0 0 1 52 316 Tm
+(Encoder-focused models can be useful for classifying or representing text. Decoder-focused) Tj
+/F1 10 Tf
+1 0 0 1 52 300 Tm
+(models can generate text. Encoder-decoder designs can map one sequence to another.) Tj
+/F2 14 Tf
+1 0 0 1 52 273 Tm
+(Why it matters for StudyBuddy) Tj
+/F1 10 Tf
+1 0 0 1 52 253 Tm
+(Transformers support language understanding and generation, which can enable summarization,) Tj
+/F1 10 Tf
+1 0 0 1 52 237 Tm
+(conversational explanations, and document question answering.) Tj
+/F1 10 Tf
+1 0 0 1 52 215 Tm
+(StudyBuddy's planned document-retrieval feature will first find relevant passages; an LLM) Tj
+/F1 10 Tf
+1 0 0 1 52 199 Tm
+(can then answer while pointing students to those passages.) Tj
+/F2 14 Tf
+1 0 0 1 52 172 Tm
+(Quick questions) Tj
+/F1 10 Tf
+1 0 0 1 52 152 Tm
+(1. In what year was the transformer architecture introduced?) Tj
+/F1 10 Tf
+1 0 0 1 52 130 Tm
+(2. What is an embedding?) Tj
+/F1 10 Tf
+1 0 0 1 52 108 Tm
+(3. What does self-attention help the model do?) Tj
+/F1 10 Tf
+1 0 0 1 52 86 Tm
+(4. Why would retrieval improve a study assistant?) Tj
+/F1 8 Tf
+1 0 0 1 52 32 Tm
+(Page 1 of 2) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 259 >>
+stream
+BT
+/F2 14 Tf
+1 0 0 1 52 760 Tm
+(Public references) Tj
+/F1 10 Tf
+1 0 0 1 52 740 Tm
+(https://arxiv.org/abs/1706.03762) Tj
+/F1 10 Tf
+1 0 0 1 52 718 Tm
+(https://en.wikipedia.org/wiki/Transformer_\(deep_learning\)) Tj
+/F1 8 Tf
+1 0 0 1 52 32 Tm
+(Page 2 of 2) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000191 00000 n 
+0000000266 00000 n 
+0000003574 00000 n 
+0000003710 00000 n 
+0000004019 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+4155
+%%EOF

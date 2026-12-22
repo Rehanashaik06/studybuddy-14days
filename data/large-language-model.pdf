@@ -1,0 +1,172 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 2 /Kids [6 0 R 8 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Length 3211 >>
+stream
+BT
+/F2 20 Tf
+1 0 0 1 52 760 Tm
+(Large Language Models) Tj
+/F1 10 Tf
+1 0 0 1 52 734 Tm
+(StudyBuddy | Reading 2 of 3) Tj
+/F1 9 Tf
+1 0 0 1 52 718 Tm
+(Original StudyBuddy study guide | Prepared 22 December 2026) Tj
+/F2 14 Tf
+1 0 0 1 52 693 Tm
+(What is an LLM?) Tj
+/F1 10 Tf
+1 0 0 1 52 673 Tm
+(A large language model \(LLM\) is a machine learning model trained on substantial text data to) Tj
+/F1 10 Tf
+1 0 0 1 52 657 Tm
+(process and generate language. Some LLMs can also interact with images, audio, or tools.) Tj
+/F1 10 Tf
+1 0 0 1 52 635 Tm
+(Examples of LLM families include GPT, Llama, Gemma, Mistral, Claude, and Gemini. Different) Tj
+/F1 10 Tf
+1 0 0 1 52 619 Tm
+(families vary in licensing, access, size, and capabilities.) Tj
+/F2 14 Tf
+1 0 0 1 52 592 Tm
+(Next-token prediction) Tj
+/F1 10 Tf
+1 0 0 1 52 572 Tm
+(An autoregressive language model generates a sequence token by token. For each step, it) Tj
+/F1 10 Tf
+1 0 0 1 52 556 Tm
+(estimates likely next tokens from the existing context and chooses one under a decoding) Tj
+/F1 10 Tf
+1 0 0 1 52 540 Tm
+(strategy.) Tj
+/F1 10 Tf
+1 0 0 1 52 518 Tm
+(A token is not always a word. It may represent punctuation, part of a word, a word, or other) Tj
+/F1 10 Tf
+1 0 0 1 52 502 Tm
+(encoded text.) Tj
+/F2 14 Tf
+1 0 0 1 52 475 Tm
+(Training stages) Tj
+/F1 10 Tf
+1 0 0 1 52 455 Tm
+(Pre-training exposes a model to large datasets, often with the objective of predicting) Tj
+/F1 10 Tf
+1 0 0 1 52 439 Tm
+(missing or next tokens. Instruction tuning uses examples of requests and desirable) Tj
+/F1 10 Tf
+1 0 0 1 52 423 Tm
+(responses.) Tj
+/F1 10 Tf
+1 0 0 1 52 401 Tm
+(Alignment may use methods such as reinforcement learning from human feedback \(RLHF\) or) Tj
+/F1 10 Tf
+1 0 0 1 52 385 Tm
+(direct preference optimization. Not every LLM uses exactly the same stages.) Tj
+/F2 14 Tf
+1 0 0 1 52 358 Tm
+(Context windows and hallucinations) Tj
+/F1 10 Tf
+1 0 0 1 52 338 Tm
+(The context window is the amount of input and generated content, measured in tokens, that) Tj
+/F1 10 Tf
+1 0 0 1 52 322 Tm
+(the model can consider at once. Material beyond the available context may be omitted or) Tj
+/F1 10 Tf
+1 0 0 1 52 306 Tm
+(compressed.) Tj
+/F1 10 Tf
+1 0 0 1 52 284 Tm
+(An LLM can produce confident statements that are incorrect. For StudyBuddy, citing retrieved) Tj
+/F1 10 Tf
+1 0 0 1 52 268 Tm
+(course documents is a useful design choice, but citations themselves must also be checked.) Tj
+/F2 14 Tf
+1 0 0 1 52 241 Tm
+(Chatbots and agents) Tj
+/F1 10 Tf
+1 0 0 1 52 221 Tm
+(A chatbot mainly interacts through conversation. An agent combines model-based decisions) Tj
+/F1 10 Tf
+1 0 0 1 52 205 Tm
+(with actions such as searching documents, invoking tools, or storing results.) Tj
+/F1 10 Tf
+1 0 0 1 52 183 Tm
+(A reliable agent needs boundaries: permissions, error handling, evidence checks, and a way) Tj
+/F1 10 Tf
+1 0 0 1 52 167 Tm
+(to stop when information is missing.) Tj
+/F2 14 Tf
+1 0 0 1 52 140 Tm
+(Quick questions) Tj
+/F1 10 Tf
+1 0 0 1 52 120 Tm
+(1. What does next-token prediction mean?) Tj
+/F1 10 Tf
+1 0 0 1 52 98 Tm
+(2. Why do LLM outputs sometimes change for the same prompt?) Tj
+/F1 10 Tf
+1 0 0 1 52 76 Tm
+(3. What is instruction tuning?) Tj
+/F1 8 Tf
+1 0 0 1 52 32 Tm
+(Page 1 of 2) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 389 >>
+stream
+BT
+/F1 10 Tf
+1 0 0 1 52 760 Tm
+(4. What should an assistant do when a recent claim has no reliable source?) Tj
+/F2 14 Tf
+1 0 0 1 52 733 Tm
+(Public references) Tj
+/F1 10 Tf
+1 0 0 1 52 713 Tm
+(https://en.wikipedia.org/wiki/Large_language_model) Tj
+/F1 10 Tf
+1 0 0 1 52 691 Tm
+(https://www.deeplearning.ai/courses/generative-ai-for-everyone/) Tj
+/F1 8 Tf
+1 0 0 1 52 32 Tm
+(Page 2 of 2) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000191 00000 n 
+0000000266 00000 n 
+0000003528 00000 n 
+0000003664 00000 n 
+0000004103 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+4239
+%%EOF

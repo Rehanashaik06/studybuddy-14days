@@ -1,0 +1,175 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 2 /Kids [6 0 R 8 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Length 3162 >>
+stream
+BT
+/F2 20 Tf
+1 0 0 1 52 760 Tm
+(Generative Artificial Intelligence) Tj
+/F1 10 Tf
+1 0 0 1 52 734 Tm
+(StudyBuddy | Reading 1 of 3) Tj
+/F1 9 Tf
+1 0 0 1 52 718 Tm
+(Original StudyBuddy study guide | Prepared 22 December 2026) Tj
+/F2 14 Tf
+1 0 0 1 52 693 Tm
+(What is generative AI?) Tj
+/F1 10 Tf
+1 0 0 1 52 673 Tm
+(Generative AI is a family of artificial intelligence techniques that creates new outputs) Tj
+/F1 10 Tf
+1 0 0 1 52 657 Tm
+(such as text, images, audio, software code, and video. It learns patterns from training data) Tj
+/F1 10 Tf
+1 0 0 1 52 641 Tm
+(and uses those patterns to generate responses.) Tj
+/F1 10 Tf
+1 0 0 1 52 619 Tm
+(A text generator may draft a practice question; an image generator may create a new) Tj
+/F1 10 Tf
+1 0 0 1 52 603 Tm
+(illustration. A generated answer can be fluent without being factually correct.) Tj
+/F2 14 Tf
+1 0 0 1 52 576 Tm
+(AI, machine learning and deep learning) Tj
+/F1 10 Tf
+1 0 0 1 52 556 Tm
+(Artificial intelligence is the broad aim of building systems that perform tasks associated) Tj
+/F1 10 Tf
+1 0 0 1 52 540 Tm
+(with intelligence. Machine learning is an approach that learns patterns from examples. Deep) Tj
+/F1 10 Tf
+1 0 0 1 52 524 Tm
+(learning uses multilayer neural networks.) Tj
+/F1 10 Tf
+1 0 0 1 52 502 Tm
+(Many modern generative AI systems use deep learning, but the categories overlap: not every) Tj
+/F1 10 Tf
+1 0 0 1 52 486 Tm
+(AI system learns from data, and not every machine learning model generates content.) Tj
+/F2 14 Tf
+1 0 0 1 52 459 Tm
+(How generation works) Tj
+/F1 10 Tf
+1 0 0 1 52 439 Tm
+(The user sends a prompt. A model processes the prompt and produces a response, typically) Tj
+/F1 10 Tf
+1 0 0 1 52 423 Tm
+(through repeated prediction steps. Text models usually select tokens, which can be whole) Tj
+/F1 10 Tf
+1 0 0 1 52 407 Tm
+(words or fragments of words.) Tj
+/F1 10 Tf
+1 0 0 1 52 385 Tm
+(The prompt and other accessible text must fit the model's context window. A larger context) Tj
+/F1 10 Tf
+1 0 0 1 52 369 Tm
+(window lets an application provide more examples or documents, but it does not guarantee) Tj
+/F1 10 Tf
+1 0 0 1 52 353 Tm
+(correct reasoning.) Tj
+/F2 14 Tf
+1 0 0 1 52 326 Tm
+(StudyBuddy use cases) Tj
+/F1 10 Tf
+1 0 0 1 52 306 Tm
+(StudyBuddy may explain concepts in simple terms, generate flashcards, produce quizzes, and) Tj
+/F1 10 Tf
+1 0 0 1 52 290 Tm
+(summarize provided study notes.) Tj
+/F1 10 Tf
+1 0 0 1 52 268 Tm
+(To make answers more reliable, a later version can retrieve relevant information from the) Tj
+/F1 10 Tf
+1 0 0 1 52 252 Tm
+(three study documents and point back to its sources.) Tj
+/F2 14 Tf
+1 0 0 1 52 225 Tm
+(Safety and limitations) Tj
+/F1 10 Tf
+1 0 0 1 52 205 Tm
+(Generated content may include hallucinations, invented references, biased claims, or missing) Tj
+/F1 10 Tf
+1 0 0 1 52 189 Tm
+(context. Check citations and authoritative sources before relying on important answers.) Tj
+/F1 10 Tf
+1 0 0 1 52 167 Tm
+(Sensitive information should not be pasted into an unknown tool. Students should treat) Tj
+/F1 10 Tf
+1 0 0 1 52 151 Tm
+(generated responses as learning aids, not as automatically verified facts.) Tj
+/F1 8 Tf
+1 0 0 1 52 32 Tm
+(Page 1 of 2) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 652 >>
+stream
+BT
+/F2 14 Tf
+1 0 0 1 52 760 Tm
+(Quick questions) Tj
+/F1 10 Tf
+1 0 0 1 52 740 Tm
+(1. Name two kinds of content generative AI can create.) Tj
+/F1 10 Tf
+1 0 0 1 52 718 Tm
+(2. How does generative AI differ from a spam filter?) Tj
+/F1 10 Tf
+1 0 0 1 52 696 Tm
+(3. What is a token?) Tj
+/F1 10 Tf
+1 0 0 1 52 674 Tm
+(4. Why might a plausible answer still be wrong?) Tj
+/F2 14 Tf
+1 0 0 1 52 647 Tm
+(Public references) Tj
+/F1 10 Tf
+1 0 0 1 52 627 Tm
+(https://en.wikipedia.org/wiki/Generative_artificial_intelligence) Tj
+/F1 10 Tf
+1 0 0 1 52 605 Tm
+(https://www.deeplearning.ai/courses/generative-ai-for-everyone/) Tj
+/F1 8 Tf
+1 0 0 1 52 32 Tm
+(Page 2 of 2) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000191 00000 n 
+0000000266 00000 n 
+0000003479 00000 n 
+0000003615 00000 n 
+0000004317 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+4453
+%%EOF
