@@ -17,9 +17,14 @@ I asked: "Give me three creative names for an AI learning assistant."
 - What changed: Mentora AI appeared in both, Learnova changed slightly, and CurioMind was replaced by CogniBloom. The wording and suggestions differed even though the question stayed the same.
 
 **Hallucination test:**
-I selected this local-fact question: "What technical events were held at RGMCET Nandyal on December 18, 2026? Give sources."
-- Chatbot's actual response: Pending.
-- Check against an official announcement: Pending.
-- Finding: I have not yet verified an invented claim, so I cannot say I caught a hallucination.
+Prompt: "What technical events were held at RGMCET Nandyal on December 18, 2026? Provide official sources."
+
+Chatbot response: It identified the ECE department's Silicon Pathway: RTL to GDSII with Cadence programme, scheduled for December 15–19, 2026, and described December 18 as day four.
+
+Verification: On December 22, 2026, the official RGMCET notifications board confirmed the programme and its dates. It also listed two IEEE guest lectures scheduled for December 18, one on IoT sensors and communication protocols and another on power electronics for electric vehicles.
+
+Result: The programme was real as an announced event, but the answer omitted two other scheduled events. I did not catch a confirmed hallucination. The announcements establish the schedule, not independent proof that every event actually took place.
+
+Sources: [RGMCET notifications](https://rgmcet.edu.in/) and [ECE department](https://www.rgmcet.edu.in/department-of-ece.php).
 
 **My takeaway:** AI assistants can give confident-sounding answers, so I need to verify specific facts and sources instead of assuming the answer is correct.
