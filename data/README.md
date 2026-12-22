@@ -1,13 +1,13 @@
-# Study documents
+# data/
 
-Three original, introductory PDF reading guides prepared for StudyBuddy's Day 8 document-retrieval task on 22 December 2026. These guides are not copies of third-party books or Wikipedia articles; they summarize concepts in original wording and link to public references for further study.
+Public documents StudyBuddy will read from Day 8 onwards.
 
-| File | Topic | Public reference |
+| File | Source | Licence |
 |---|---|---|
-| [generative-ai.pdf](generative-ai.pdf) | Generative AI basics, examples and limitations | [Generative artificial intelligence](https://en.wikipedia.org/wiki/Generative_artificial_intelligence) |
-| [large-language-model.pdf](large-language-model.pdf) | LLMs, tokens, context windows and training | [Large language model](https://en.wikipedia.org/wiki/Large_language_model) |
-| [transformer.pdf](transformer.pdf) | Transformers, self-attention and embeddings | [Attention Is All You Need](https://arxiv.org/abs/1706.03762) |
+| generative-ai.pdf | Original StudyBuddy introductory reading guide; references [Wikipedia: Generative AI](https://en.wikipedia.org/wiki/Generative_artificial_intelligence) | Original study guide |
+| large-language-model.pdf | Original StudyBuddy introductory reading guide; references [Wikipedia: Large language model](https://en.wikipedia.org/wiki/Large_language_model) | Original study guide |
+| transformer.pdf | Original StudyBuddy introductory reading guide; references [Wikipedia: Transformer](https://en.wikipedia.org/wiki/Transformer_(deep_learning)) | Original study guide |
 
-**Note:** The PDFs are StudyBuddy-created summaries, not independently published third-party source documents. If the challenge specifically requires externally published public PDFs, add those separately after checking their licenses and download permissions.
+These PDFs are StudyBuddy-written summaries with public source links, not Wikipedia PDF exports. They are different from the reference repository's documents.
 
-The source links are helpful for fact-checking and further learning.
+Also worth reading (link only, not uploaded): "Attention Is All You Need" (Vaswani et al., 2017), https://arxiv.org/abs/1706.03762.
