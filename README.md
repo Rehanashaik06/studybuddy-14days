@@ -1,52 +1,80 @@
 
 <div align="center">
 
-# 🚀 StudyBuddy
-### Your AI-Powered Learning Companion 📚
+# 🚀 STUDYBUDDY
+### ✨ Your AI-Powered Learning Companion 📚
 
-**Learn smarter. Understand better. Grow faster.**
+**Learn Smarter • Understand Better • Grow Faster**
 
-Built during the **14 Days of AI Agents Challenge**  
+A hands-on AI learning project built during
+
+**14 Days of AI Agents Challenge**
 Indian Data Club × Codebasics
 
-![Python](https://img.shields.io/badge/Python-3.x-blue?logo=python)
-![LangChain](https://img.shields.io/badge/LangChain-Framework-green)
-![Groq](https://img.shields.io/badge/Groq-Cloud_AI-orange)
-![Ollama](https://img.shields.io/badge/Ollama-Local_AI-black)
-![Progress](https://img.shields.io/badge/Challenge-3%2F14_Completed-purple)
+<br/>
+
+![Python](https://img.shields.io/badge/Python-3.x-blue?style=for-the-badge&logo=python&logoColor=white)
+![LangChain](https://img.shields.io/badge/LangChain-Framework-green?style=for-the-badge)
+![Groq](https://img.shields.io/badge/Groq-Cloud_AI-orange?style=for-the-badge)
+![Ollama](https://img.shields.io/badge/Ollama-Local_AI-black?style=for-the-badge)
+![Progress](https://img.shields.io/badge/Challenge-4%2F14-purple?style=for-the-badge)
 
 </div>
 
 ---
 
-## 💡 About StudyBuddy
+## 🌌 01 | ABOUT THE PROJECT
 
-StudyBuddy is an AI-powered learning assistant project designed to help students understand concepts and learn effectively.
+StudyBuddy is an AI-powered learning companion designed to help students understand complex concepts through simple explanations and personalized revision notes.
 
-This project is being developed step by step while exploring AI agents, Large Language Models, prompt engineering and AI development tools.
+The project is being built step by step while exploring:
 
-## 📈 Challenge Progress
+- Artificial Intelligence and AI Agents
+- Large Language Models (LLMs)
+- Prompt Engineering
+- LangChain and LCEL
+- Cloud and Local AI Models
+- AI-powered Learning Workflows
 
-**3 / 14 Days Completed**
+> 💡 **Our Goal:** Make learning smarter, simpler and more interactive with AI.
 
-`[████░░░░░░░░░░░░░░░░] 21%`
+---
 
-| Day | Learning Topic | Status |
-|---|---|---|
-| Day 01 | Introduction to AI Agents | ✅ Completed |
-| Day 02 | LLM Basics & AI Personalities | ✅ Completed |
-| Day 03 | Open & Closed Models | ✅ Completed |
-| Day 04–14 | Upcoming Learning & Development | ⏳ In Progress |
+## 📊 02 | MY 14-DAY AI JOURNEY
 
-## 🧠 How StudyBuddy Works
+<div align="center">
+
+### CURRENT PROGRESS
+
+# 04 / 14 DAYS
+
+![Progress](https://img.shields.io/badge/Progress-29%25-purple?style=for-the-badge)
+
+`██████░░░░░░░░░░░░░░` **29% Completed**
+
+</div>
+
+| Day | Learning Milestone | Status |
+|:---:|---|:---:|
+| 01 | Introduction to AI Agents | ✅ |
+| 02 | LLM Basics & AI Personalities | ✅ |
+| 03 | Open & Closed Models | ✅ |
+| 04 | Prompt Templates & First Chain | ✅ |
+| 05–14 | Upcoming AI Development | ⏳ |
+
+---
+
+## 🧠 03 | SYSTEM ARCHITECTURE
+
+### How StudyBuddy connects to AI models
 
 ```mermaid
 flowchart TD
     A["👩‍🎓 Student"] --> B["📚 StudyBuddy"]
     B --> C["⚙️ LangChain"]
-    C --> D{"Select AI Provider"}
-    D --> E["☁️ Groq"]
-    D --> F["💻 Ollama"]
+    C --> D{"AI Provider"}
+    D --> E["☁️ Groq Cloud"]
+    D --> F["💻 Ollama Local"]
     E --> G["GPT-OSS 120B"]
     F --> H["Llama 3.2"]
     G --> I["💬 AI Response"]
@@ -54,15 +82,43 @@ flowchart TD
     I --> A
 ```
 
-## 📅 My Learning Journey
+### Day 04 – My First AI Workflow
 
-### 🟢 Day 01 – Introduction to AI Agents
+```mermaid
+flowchart TD
+    A["📥 Student Input<br/>Topic + Learning Level"]
+    A --> B["📝 Prompt Template"]
+    B --> C["🤖 LLM"]
+    C --> D["📖 Explanation"]
+    D --> E["🔄 Second Prompt Template"]
+    E --> F["🤖 LLM"]
+    F --> G["📌 3 Revision Points"]
+    
+    style A fill:#dbeafe,stroke:#2563eb,color:#111827
+    style C fill:#ede9fe,stroke:#7c3aed,color:#111827
+    style F fill:#ede9fe,stroke:#7c3aed,color:#111827
+    style G fill:#dcfce7,stroke:#16a34a,color:#111827
+```
+
+**Workflow:** Student Input → Explanation → Revision Points.
+
+---
+
+## 📅 04 | LEARNING TIMELINE
+
+<details>
+<summary>🟢 DAY 01 – Introduction to AI Agents</summary>
+
 - Understood AI agents vs traditional chatbots.
 - Explored the basic working of AI agents.
 - Selected StudyBuddy as the project.
-- Set up the GitHub repository.
+- Created the GitHub repository.
 
-### 🟢 Day 02 – Understanding LLMs
+</details>
+
+<details>
+<summary>🟢 DAY 02 – Understanding LLMs</summary>
+
 - Learned Large Language Model fundamentals.
 - Connected Groq using LangChain.
 - Explored System Messages and Human Messages.
@@ -72,14 +128,42 @@ flowchart TD
   - 🏏 Cricket Friend
 - Experimented with temperature 0 and 1.
 
-### 🟢 Day 03 – Open and Closed Models
+</details>
+
+<details>
+<summary>🟢 DAY 03 – Open and Closed Models</summary>
+
 - Explored open-weight and closed models.
 - Installed Ollama and downloaded Llama 3.2.
 - Integrated Groq and Ollama using LangChain.
 - Implemented provider switching using `LLM_PROVIDER`.
 - Compared cloud and local model performance.
 
-## ⚡ Model Performance Comparison
+</details>
+
+<details>
+<summary>🟢 DAY 04 – Prompt Templates and First Chain</summary>
+
+- Learned reusable Prompt Templates.
+- Explored LCEL pipe syntax.
+- Used `StrOutputParser` to get plain-text responses.
+- Built `explain_chain` for topic explanations.
+- Built `study_chain` to generate three revision points.
+- Used `.batch()` to process three topics.
+- Understood workflows vs agents.
+
+**Topics tested:**
+1. Tokens
+2. Temperature in LLMs
+3. Context Window
+
+</details>
+
+---
+
+## ⚡ 05 | MODEL PERFORMANCE LAB
+
+A small experiment comparing cloud and local model execution.
 
 | Feature | Groq | Ollama |
 |---|---|---|
@@ -88,22 +172,30 @@ flowchart TD
 | Response Time | 1.23 sec | 26.98 sec |
 | API Key | Required | Not required |
 
-> Timings are from my individual test using the same prompt and are not universal benchmarks.
+> Timings are from my individual test using the same prompt. They are not universal benchmarks.
 
-## 🛠️ Tech Stack
+---
 
-| Technology | Purpose |
+## 🔗 06 | TECHNOLOGY STACK
+
+<div align="center">
+
+| Technology | Role in StudyBuddy |
 |---|---|
-| Python | Programming language |
-| LangChain | LLM integration |
-| Groq | Cloud model provider |
-| Ollama | Local model execution |
-| GPT-OSS 120B | Cloud model |
-| Llama 3.2 | Local model |
-| python-dotenv | Environment configuration |
-| Git & GitHub | Version control |
+| 🐍 Python | Core programming language |
+| 🦜 LangChain | LLM integration and workflows |
+| ⚡ Groq | Cloud model provider |
+| 🦙 Ollama | Local model execution |
+| 🧠 GPT-OSS 120B | Cloud model |
+| 💻 Llama 3.2 | Local model |
+| 🔐 python-dotenv | Environment configuration |
+| 🛠️ Git & GitHub | Version control |
 
-## 📂 Project Structure
+</div>
+
+---
+
+## 📁 07 | PROJECT STRUCTURE
 
 ```text
 studybuddy-14days/
@@ -111,12 +203,14 @@ studybuddy-14days/
 ├── daily/
 │   ├── day01.md
 │   ├── day02.md
-│   └── day03.md
+│   ├── day03.md
+│   └── day04.md
 │
 ├── data/
 │
 ├── studybuddy/
-│   └── llm.py
+│   ├── llm.py
+│   └── chains.py
 │
 ├── .env.example
 ├── .gitignore
@@ -124,66 +218,91 @@ studybuddy-14days/
 └── README.md
 ```
 
-## ⚙️ Getting Started
+---
 
-**1. Clone the repository**
+## ⚙️ 08 | GETTING STARTED
+
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/Rehanashaik06/studybuddy-14days.git
 cd studybuddy-14days
 ```
 
-**2. Create a virtual environment**
+### 2. Create a virtual environment
 
 ```bash
 python -m venv .venv
 ```
 
-**3. Activate it (Windows PowerShell)**
+### 3. Activate the environment (Windows)
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
 ```
 
-**4. Install dependencies**
+### 4. Install dependencies
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-**5. Configure `.env`**
+### 5. Configure environment variables
+
+Create a `.env` file in the root directory:
 
 ```env
 LLM_PROVIDER=ollama
 GROQ_API_KEY=your_groq_api_key
 ```
 
-**6. Run StudyBuddy**
+Never upload your actual API key to GitHub.
+
+### 6. Run StudyBuddy
 
 ```bash
 python -m studybuddy.llm
 ```
 
-For local execution, install Ollama and download `llama3.2`. For cloud execution, configure your Groq API key and change `LLM_PROVIDER=groq`.
+To test the Day 04 workflow:
 
-## 🎯 Vision
+```bash
+python -m studybuddy.chains
+```
 
-To explore and build an intelligent learning assistant that makes learning more interactive, accessible and personalized.
+For local execution, install Ollama and download `llama3.2`. For cloud execution, configure your Groq API key and set `LLM_PROVIDER=groq`.
 
-## 🌱 What's Next?
+---
 
-- Explore LangGraph.
-- Build conversational memory.
-- Develop student-focused learning features.
-- Continue the 14-day AI Agents journey.
+## 🔮 09 | WHAT'S NEXT?
+
+- [ ] Explore LangGraph.
+- [ ] Build conversational memory.
+- [ ] Develop student-focused learning features.
+- [ ] Explore more AI agent capabilities.
+- [ ] Continue building StudyBuddy throughout the challenge.
+
+---
+
+## 🌱 10 | THE VISION
+
+To transform StudyBuddy into an intelligent learning companion that helps students:
+
+- Understand difficult concepts.
+- Generate personalized study notes.
+- Revise important topics.
+- Learn through interactive AI experiences.
 
 ---
 
 <div align="center">
 
-### 💜 Building StudyBuddy, One Day at a Time!
+# 💜 BUILDING STUDYBUDDY, ONE DAY AT A TIME!
 
-**14 Days of AI Agents Challenge**  
+**14 Days of AI Agents Challenge**
+
 Indian Data Club × Codebasics
+
+⭐ If you find this project interesting, feel free to explore the repository!
 
 </div>
