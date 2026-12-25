@@ -17,7 +17,7 @@ Indian Data Club × Codebasics
 ![LangChain](https://img.shields.io/badge/LangChain-Framework-green?style=for-the-badge)
 ![Groq](https://img.shields.io/badge/Groq-Cloud_AI-orange?style=for-the-badge)
 ![Ollama](https://img.shields.io/badge/Ollama-Local_AI-black?style=for-the-badge)
-![Progress](https://img.shields.io/badge/Challenge-4%2F14-purple?style=for-the-badge)
+![Progress](https://img.shields.io/badge/Challenge-5%2F14-purple?style=for-the-badge)
 
 </div>
 
@@ -34,6 +34,7 @@ The project is being built step by step while exploring:
 - Prompt Engineering
 - LangChain and LCEL
 - Cloud and Local AI Models
+- Structured Output with Pydantic
 - AI-powered Learning Workflows
 
 > 💡 **Our Goal:** Make learning smarter, simpler and more interactive with AI.
@@ -46,11 +47,11 @@ The project is being built step by step while exploring:
 
 ### CURRENT PROGRESS
 
-# 04 / 14 DAYS
+# 05 / 14 DAYS
 
-![Progress](https://img.shields.io/badge/Progress-29%25-purple?style=for-the-badge)
+![Progress](https://img.shields.io/badge/Progress-36%25-purple?style=for-the-badge)
 
-`██████░░░░░░░░░░░░░░` **29% Completed**
+`███████░░░░░░░░░░░░░` **36% Completed**
 
 </div>
 
@@ -60,7 +61,8 @@ The project is being built step by step while exploring:
 | 02 | LLM Basics & AI Personalities | ✅ |
 | 03 | Open & Closed Models | ✅ |
 | 04 | Prompt Templates & First Chain | ✅ |
-| 05–14 | Upcoming AI Development | ⏳ |
+| 05 | Structured Output with Pydantic | ✅ |
+| 06–14 | Upcoming AI Development | ⏳ |
 
 ---
 
@@ -93,7 +95,7 @@ flowchart TD
     D --> E["🔄 Second Prompt Template"]
     E --> F["🤖 LLM"]
     F --> G["📌 3 Revision Points"]
-    
+
     style A fill:#dbeafe,stroke:#2563eb,color:#111827
     style C fill:#ede9fe,stroke:#7c3aed,color:#111827
     style F fill:#ede9fe,stroke:#7c3aed,color:#111827
@@ -101,6 +103,21 @@ flowchart TD
 ```
 
 **Workflow:** Student Input → Explanation → Revision Points.
+
+### Day 05 – Structured Output Workflow
+
+```mermaid
+flowchart TD
+    A["📥 Student Topic"] --> B["📝 Pydantic Schema"]
+    B --> C["🤖 LangChain LLM"]
+    C --> D["📚 Structured Output"]
+    D --> E["🗂️ 5 Flashcards"]
+    D --> F["❓ 3 Quiz Questions"]
+    F --> G["🎮 Interactive Terminal Quiz"]
+    G --> H["🏆 Final Score"]
+```
+
+**Workflow:** Topic Input → Pydantic Schema → Structured AI Output → Flashcards & Interactive Quiz.
 
 ---
 
@@ -159,6 +176,33 @@ flowchart TD
 
 </details>
 
+<details>
+<summary>🟢 DAY 05 – Structured Output with Pydantic</summary>
+
+- Learned why structured output is important in AI applications.
+- Explored Pydantic `BaseModel` and `Field`.
+- Created a `Flashcard` model and `FlashcardSet` model.
+- Generated exactly five AI-powered flashcards.
+- Created a `QuizQuestion` model with four answer options.
+- Used `with_structured_output()` in LangChain.
+- Added validation for the correct answer index (0–3).
+- Generated three quiz questions.
+- Built an interactive terminal quiz.
+- Implemented answer checking and score calculation.
+
+**Testing Results:**
+- Flashcards generated: 5
+- Quiz questions generated: 3
+- Options per question: 4
+- Interactive quiz executed successfully.
+- Final quiz score: 1/3.
+
+**Key Learning:**
+
+Pydantic validates the structure and constraints of AI-generated output, but it does not guarantee factual correctness. Generated questions and answer keys still need verification.
+
+</details>
+
 ---
 
 ## ⚡ 05 | MODEL PERFORMANCE LAB
@@ -189,6 +233,7 @@ A small experiment comparing cloud and local model execution.
 | 🧠 GPT-OSS 120B | Cloud model |
 | 💻 Llama 3.2 | Local model |
 | 🔐 python-dotenv | Environment configuration |
+| 📦 Pydantic | Structured output and validation |
 | 🛠️ Git & GitHub | Version control |
 
 </div>
@@ -204,13 +249,16 @@ studybuddy-14days/
 │   ├── day01.md
 │   ├── day02.md
 │   ├── day03.md
-│   └── day04.md
+│   ├── day04.md
+│   └── day05.md
 │
 ├── data/
 │
 ├── studybuddy/
+│   ├── __init__.py
 │   ├── llm.py
-│   └── chains.py
+│   ├── chains.py
+│   └── schemas.py
 │
 ├── .env.example
 ├── .gitignore
@@ -264,7 +312,7 @@ Never upload your actual API key to GitHub.
 python -m studybuddy.llm
 ```
 
-To test the Day 04 workflow:
+To test the AI workflows, flashcards and interactive quiz:
 
 ```bash
 python -m studybuddy.chains
@@ -292,6 +340,7 @@ To transform StudyBuddy into an intelligent learning companion that helps studen
 - Generate personalized study notes.
 - Revise important topics.
 - Learn through interactive AI experiences.
+- Practice concepts using AI-generated flashcards and quizzes.
 
 ---
 
