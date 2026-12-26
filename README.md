@@ -1,5 +1,4 @@
-
-<div align="center">
+ <div align="center">
 
 # 🚀 STUDYBUDDY
 ### ✨ Your AI-Powered Learning Companion 📚
@@ -8,7 +7,7 @@
 
 A hands-on AI learning project built during
 
-**14 Days of AI Agents Challenge**
+**14 Days of AI Agents Challenge**  
 Indian Data Club × Codebasics
 
 <br/>
@@ -17,7 +16,7 @@ Indian Data Club × Codebasics
 ![LangChain](https://img.shields.io/badge/LangChain-Framework-green?style=for-the-badge)
 ![Groq](https://img.shields.io/badge/Groq-Cloud_AI-orange?style=for-the-badge)
 ![Ollama](https://img.shields.io/badge/Ollama-Local_AI-black?style=for-the-badge)
-![Progress](https://img.shields.io/badge/Challenge-5%2F14-purple?style=for-the-badge)
+![Progress](https://img.shields.io/badge/Challenge-6%2F14-purple?style=for-the-badge)
 
 </div>
 
@@ -35,6 +34,7 @@ The project is being built step by step while exploring:
 - LangChain and LCEL
 - Cloud and Local AI Models
 - Structured Output with Pydantic
+- Conversational Memory and Chat History
 - AI-powered Learning Workflows
 
 > 💡 **Our Goal:** Make learning smarter, simpler and more interactive with AI.
@@ -47,11 +47,11 @@ The project is being built step by step while exploring:
 
 ### CURRENT PROGRESS
 
-# 05 / 14 DAYS
+# 06 / 14 DAYS
 
-![Progress](https://img.shields.io/badge/Progress-36%25-purple?style=for-the-badge)
+![Progress](https://img.shields.io/badge/Progress-43%25-purple?style=for-the-badge)
 
-`███████░░░░░░░░░░░░░` **36% Completed**
+`█████████░░░░░░░░░░░` **43% Completed**
 
 </div>
 
@@ -62,7 +62,8 @@ The project is being built step by step while exploring:
 | 03 | Open & Closed Models | ✅ |
 | 04 | Prompt Templates & First Chain | ✅ |
 | 05 | Structured Output with Pydantic | ✅ |
-| 06–14 | Upcoming AI Development | ⏳ |
+| 06 | Chat History & Short-Term Memory | ✅ |
+| 07–14 | Upcoming AI Development | ⏳ |
 
 ---
 
@@ -118,6 +119,22 @@ flowchart TD
 ```
 
 **Workflow:** Topic Input → Pydantic Schema → Structured AI Output → Flashcards & Interactive Quiz.
+
+### Day 06 – Conversational Memory Workflow
+
+```mermaid
+flowchart TD
+    A["👩‍🎓 Student Message"] --> B["💬 Chat History"]
+    B --> C["📝 System Persona"]
+    C --> D["✂️ History Trimming"]
+    D --> E["🤖 LangChain LLM"]
+    E --> F["💡 AI Response"]
+    F --> G["💾 Update Conversation History"]
+    G --> H["📱 Display Response"]
+    G --> B
+```
+
+**Workflow:** Student Message → Conversation History → History Trimming → LLM → AI Response → Updated History.
 
 ---
 
@@ -203,6 +220,41 @@ Pydantic validates the structure and constraints of AI-generated output, but it 
 
 </details>
 
+<details>
+<summary>🟢 DAY 06 – Chat History and Short-Term Memory</summary>
+
+- Learned that LLMs are stateless and do not automatically remember previous calls.
+- Explored `SystemMessage`, `HumanMessage` and `AIMessage`.
+- Understood how chat applications maintain conversation history.
+- Learned why longer histories consume more tokens and context space.
+- Implemented conversation history using a list of messages.
+- Created a friendly StudyBuddy persona using a system message.
+- Built a terminal chatbot with a continuous chat loop.
+- Implemented automatic history trimming.
+- Kept the system message and the latest four conversation messages.
+
+**What I Built:**
+
+- Created `studybuddy/chat.py`.
+- Implemented `chat(history, user_text)`.
+- Returned the AI response and updated conversation history.
+- Added StudyBuddy's friendly learning personality.
+- Added a terminal interface with `exit` and `quit` commands.
+
+**Testing Observations:**
+
+- StudyBuddy remembered my name before trimming.
+- After trimming, it could still refer to recent conversation topics.
+- Once my original introduction was removed, StudyBuddy could no longer reliably recall my name.
+
+**Key Learning:**
+
+LLMs do not automatically remember previous conversations. Applications simulate short-term memory by sending conversation history with every request.
+
+Trimming helps control token usage and context length, but removing older messages can cause the AI to forget important information.
+
+</details>
+
 ---
 
 ## ⚡ 05 | MODEL PERFORMANCE LAB
@@ -234,6 +286,7 @@ A small experiment comparing cloud and local model execution.
 | 💻 Llama 3.2 | Local model |
 | 🔐 python-dotenv | Environment configuration |
 | 📦 Pydantic | Structured output and validation |
+| 💬 LangChain Messages | Conversation history management |
 | 🛠️ Git & GitHub | Version control |
 
 </div>
@@ -250,7 +303,8 @@ studybuddy-14days/
 │   ├── day02.md
 │   ├── day03.md
 │   ├── day04.md
-│   └── day05.md
+│   ├── day05.md
+│   └── day06.md
 │
 ├── data/
 │
@@ -258,7 +312,8 @@ studybuddy-14days/
 │   ├── __init__.py
 │   ├── llm.py
 │   ├── chains.py
-│   └── schemas.py
+│   ├── schemas.py
+│   └── chat.py
 │
 ├── .env.example
 ├── .gitignore
@@ -308,6 +363,8 @@ Never upload your actual API key to GitHub.
 
 ### 6. Run StudyBuddy
 
+To test the AI model:
+
 ```bash
 python -m studybuddy.llm
 ```
@@ -318,16 +375,22 @@ To test the AI workflows, flashcards and interactive quiz:
 python -m studybuddy.chains
 ```
 
+To start the conversational StudyBuddy chatbot:
+
+```bash
+python -m studybuddy.chat
+```
+
 For local execution, install Ollama and download `llama3.2`. For cloud execution, configure your Groq API key and set `LLM_PROVIDER=groq`.
 
 ---
 
 ## 🔮 09 | WHAT'S NEXT?
 
-- [ ] Explore LangGraph.
-- [ ] Build conversational memory.
-- [ ] Develop student-focused learning features.
-- [ ] Explore more AI agent capabilities.
+- [ ] Explore LangGraph and AI agent workflows.
+- [ ] Explore persistent memory across separate sessions.
+- [ ] Develop more student-focused learning features.
+- [ ] Explore tool calling and agent capabilities.
 - [ ] Continue building StudyBuddy throughout the challenge.
 
 ---
@@ -341,6 +404,7 @@ To transform StudyBuddy into an intelligent learning companion that helps studen
 - Revise important topics.
 - Learn through interactive AI experiences.
 - Practice concepts using AI-generated flashcards and quizzes.
+- Continue conversations with short-term conversational memory.
 
 ---
 
