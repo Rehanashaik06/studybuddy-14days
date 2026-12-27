@@ -1,32 +1,34 @@
- <div align="center">
+&#x20;\<div align="center">
 
 # 🚀 STUDYBUDDY
+
 ### ✨ Your AI-Powered Learning Companion 📚
 
 **Learn Smarter • Understand Better • Grow Faster**
 
 A hands-on AI learning project built during
 
-**14 Days of AI Agents Challenge**  
+**14 Days of AI Agents Challenge**
 Indian Data Club × Codebasics
 
-<br/>
+\<br/>
 
-![Python](https://img.shields.io/badge/Python-3.x-blue?style=for-the-badge&logo=python&logoColor=white)
-![LangChain](https://img.shields.io/badge/LangChain-Framework-green?style=for-the-badge)
-![Groq](https://img.shields.io/badge/Groq-Cloud_AI-orange?style=for-the-badge)
-![Ollama](https://img.shields.io/badge/Ollama-Local_AI-black?style=for-the-badge)
-![Progress](https://img.shields.io/badge/Challenge-6%2F14-purple?style=for-the-badge)
 
-</div>
+
+
+
+\
+
+
+\</div>
 
 ---
 
 ## 🌌 01 | ABOUT THE PROJECT
 
-StudyBuddy is an AI-powered learning companion designed to help students understand complex concepts through simple explanations and personalized revision notes.
+StudyBuddy is an AI-powered learning companion designed to help students understand complex concepts through simple explanations, personalized revision notes, flashcards and interactive AI conversations.
 
-The project is being built step by step while exploring:
+Built step by step during the 14 Days of AI Agents Challenge, the project explores:
 
 - Artificial Intelligence and AI Agents
 - Large Language Models (LLMs)
@@ -36,6 +38,7 @@ The project is being built step by step while exploring:
 - Structured Output with Pydantic
 - Conversational Memory and Chat History
 - AI-powered Learning Workflows
+- Streamlit Web Application Development
 
 > 💡 **Our Goal:** Make learning smarter, simpler and more interactive with AI.
 
@@ -43,27 +46,28 @@ The project is being built step by step while exploring:
 
 ## 📊 02 | MY 14-DAY AI JOURNEY
 
-<div align="center">
+\<div align="center">
 
 ### CURRENT PROGRESS
 
-# 06 / 14 DAYS
+# 07 / 14 DAYS
 
-![Progress](https://img.shields.io/badge/Progress-43%25-purple?style=for-the-badge)
 
-`█████████░░░░░░░░░░░` **43% Completed**
 
-</div>
+`██████████░░░░░░░░░░` **50% Completed**
 
-| Day | Learning Milestone | Status |
-|:---:|---|:---:|
-| 01 | Introduction to AI Agents | ✅ |
-| 02 | LLM Basics & AI Personalities | ✅ |
-| 03 | Open & Closed Models | ✅ |
-| 04 | Prompt Templates & First Chain | ✅ |
-| 05 | Structured Output with Pydantic | ✅ |
-| 06 | Chat History & Short-Term Memory | ✅ |
-| 07–14 | Upcoming AI Development | ⏳ |
+\</div>
+
+|  Day  | Learning Milestone               | Status |
+| :---: | -------------------------------- | :----: |
+|   01  | Introduction to AI Agents        |    ✅   |
+|   02  | LLM Basics & AI Personalities    |    ✅   |
+|   03  | Open & Closed Models             |    ✅   |
+|   04  | Prompt Templates & First Chain   |    ✅   |
+|   05  | Structured Output with Pydantic  |    ✅   |
+|   06  | Chat History & Short-Term Memory |    ✅   |
+|   07  | Streamlit Web Application        |    ✅   |
+| 08–14 | Upcoming AI Development          |    ⏳   |
 
 ---
 
@@ -73,16 +77,20 @@ The project is being built step by step while exploring:
 
 ```mermaid
 flowchart TD
-    A["👩‍🎓 Student"] --> B["📚 StudyBuddy"]
-    B --> C["⚙️ LangChain"]
-    C --> D{"AI Provider"}
-    D --> E["☁️ Groq Cloud"]
-    D --> F["💻 Ollama Local"]
-    E --> G["GPT-OSS 120B"]
-    F --> H["Llama 3.2"]
-    G --> I["💬 AI Response"]
-    H --> I
-    I --> A
+    A["👩‍🎓 Student"] --> B["🌐 Streamlit Web App"]
+    B --> C["📚 StudyBuddy"]
+    C --> D["⚙️ LangChain"]
+    D --> E{"AI Provider"}
+    E --> F["☁️ Groq Cloud"]
+    E --> G["💻 Ollama Local"]
+    F --> H["GPT-OSS 120B"]
+    G --> I["Llama 3.2"]
+    H --> J["💡 AI Response"]
+    I --> J
+    J --> B
+    B --> K["💬 Chat"]
+    B --> L["📖 Explain"]
+    B --> M["🗂️ Flashcards"]
 ```
 
 ### Day 04 – My First AI Workflow
@@ -136,22 +144,38 @@ flowchart TD
 
 **Workflow:** Student Message → Conversation History → History Trimming → LLM → AI Response → Updated History.
 
+### Day 07 – Streamlit Application Workflow
+
+```mermaid
+flowchart TD
+    A["👩‍🎓 Student"] --> B["🌐 Streamlit Interface"]
+    B --> C{"Choose Learning Mode"}
+    C --> D["💬 Chat"]
+    C --> E["📖 Explain"]
+    C --> F["🗂️ Flashcards"]
+    D --> G["🤖 LangChain + LLM"]
+    E --> G
+    F --> G
+    G --> H["💡 AI-Generated Output"]
+    H --> I["📱 Display in Web App"]
+```
+
+**Workflow:** Student → Streamlit Interface → Learning Mode → LangChain → AI Response → Web Application.
+
 ---
 
 ## 📅 04 | LEARNING TIMELINE
 
-<details>
-<summary>🟢 DAY 01 – Introduction to AI Agents</summary>
+\<details> \<summary>🟢 DAY 01 – Introduction to AI Agents\</summary>
 
 - Understood AI agents vs traditional chatbots.
 - Explored the basic working of AI agents.
 - Selected StudyBuddy as the project.
 - Created the GitHub repository.
 
-</details>
+\</details>
 
-<details>
-<summary>🟢 DAY 02 – Understanding LLMs</summary>
+\<details> \<summary>🟢 DAY 02 – Understanding LLMs\</summary>
 
 - Learned Large Language Model fundamentals.
 - Connected Groq using LangChain.
@@ -162,10 +186,9 @@ flowchart TD
   - 🏏 Cricket Friend
 - Experimented with temperature 0 and 1.
 
-</details>
+\</details>
 
-<details>
-<summary>🟢 DAY 03 – Open and Closed Models</summary>
+\<details> \<summary>🟢 DAY 03 – Open and Closed Models\</summary>
 
 - Explored open-weight and closed models.
 - Installed Ollama and downloaded Llama 3.2.
@@ -173,10 +196,9 @@ flowchart TD
 - Implemented provider switching using `LLM_PROVIDER`.
 - Compared cloud and local model performance.
 
-</details>
+\</details>
 
-<details>
-<summary>🟢 DAY 04 – Prompt Templates and First Chain</summary>
+\<details> \<summary>🟢 DAY 04 – Prompt Templates and First Chain\</summary>
 
 - Learned reusable Prompt Templates.
 - Explored LCEL pipe syntax.
@@ -187,14 +209,14 @@ flowchart TD
 - Understood workflows vs agents.
 
 **Topics tested:**
+
 1. Tokens
 2. Temperature in LLMs
 3. Context Window
 
-</details>
+\</details>
 
-<details>
-<summary>🟢 DAY 05 – Structured Output with Pydantic</summary>
+\<details> \<summary>🟢 DAY 05 – Structured Output with Pydantic\</summary>
 
 - Learned why structured output is important in AI applications.
 - Explored Pydantic `BaseModel` and `Field`.
@@ -208,6 +230,7 @@ flowchart TD
 - Implemented answer checking and score calculation.
 
 **Testing Results:**
+
 - Flashcards generated: 5
 - Quiz questions generated: 3
 - Options per question: 4
@@ -218,10 +241,10 @@ flowchart TD
 
 Pydantic validates the structure and constraints of AI-generated output, but it does not guarantee factual correctness. Generated questions and answer keys still need verification.
 
-</details>
+\</details>
 
-<details>
-<summary>🟢 DAY 06 – Chat History and Short-Term Memory</summary>
+\<details>
+\<summary>🟢 DAY 06 – Chat History and Short-Term Memory\</summary>
 
 - Learned that LLMs are stateless and do not automatically remember previous calls.
 - Explored `SystemMessage`, `HumanMessage` and `AIMessage`.
@@ -253,50 +276,131 @@ LLMs do not automatically remember previous conversations. Applications simulate
 
 Trimming helps control token usage and context length, but removing older messages can cause the AI to forget important information.
 
-</details>
+\</details>
+
+\<details> \<summary>🟢 DAY 07 – Building the StudyBuddy Web Application\</summary>
+
+- Learned how to convert a Python AI project into a web application using Streamlit.
+- Created the main application interface using `studybuddy/app.py`.
+- Integrated existing LangChain workflows into the application.
+- Designed a custom website-style interface with a dark navy and violet theme.
+- Added a welcoming hero section and feature highlights.
+- Implemented three learning modes:
+
+**💬 Chat – AI Learning Companion**
+
+- Integrated the conversational StudyBuddy chatbot.
+- Used conversation history to maintain short-term context.
+- Enabled interactive student–AI conversations.
+
+**📖 Explain – Understand Any Topic**
+
+- Integrated the explanation workflow.
+- Allowed students to enter a topic and select a learning level.
+- Displayed AI-generated explanations and revision points.
+
+**🗂️ Flashcards – Smart Revision**
+
+- Integrated structured flashcard generation.
+- Generated five AI-powered flashcards.
+- Displayed questions and answers for revision.
+
+**What I Built:**
+
+- Created `studybuddy/app.py`.
+- Connected the Streamlit interface with existing AI modules.
+- Used Streamlit session state for interactive application functionality.
+- Customized the application using HTML and CSS.
+- Added a sidebar for navigating between learning modes.
+- Created a responsive, polished application experience.
+
+**Application Features:**
+
+| Feature    | Description                            |
+| ---------- | -------------------------------------- |
+| Chat       | Conversational AI learning assistant   |
+| Explain    | Topic explanations and revision points |
+| Flashcards | AI-generated study flashcards          |
+| Navigation | Sidebar-based learning mode selection  |
+| Interface  | Custom dark-themed Streamlit UI        |
+
+**Key Learning:**
+
+Streamlit makes it possible to transform Python-based AI workflows into interactive web applications without building a separate frontend using traditional web development frameworks.
+
+\</details>
 
 ---
 
-## ⚡ 05 | MODEL PERFORMANCE LAB
+## 🌟 05 | APPLICATION PREVIEW
+
+\<div align="center">
+
+### Meet the StudyBuddy Web Application
+
+Your AI-powered learning companion, now with an interactive web interface!
+
+
+
+*StudyBuddy – Day 07 Application Interface*
+
+\</div>
+
+### Core Learning Modes
+
+| Mode           | What It Does                                         |
+| -------------- | ---------------------------------------------------- |
+| 💬 Chat        | Interact with your AI learning companion.            |
+| 📖 Explain     | Understand topics through AI-generated explanations. |
+| 🗂️ Flashcards | Generate five structured flashcards for revision.    |
+
+---
+
+## ⚡ 06 | MODEL PERFORMANCE LAB
 
 A small experiment comparing cloud and local model execution.
 
-| Feature | Groq | Ollama |
-|---|---|---|
-| Model | GPT-OSS 120B | Llama 3.2 |
-| Execution | Cloud | Local |
-| Response Time | 1.23 sec | 26.98 sec |
-| API Key | Required | Not required |
+| Feature       | Groq         | Ollama       |
+| ------------- | ------------ | ------------ |
+| Model         | GPT-OSS 120B | Llama 3.2    |
+| Execution     | Cloud        | Local        |
+| Response Time | 1.23 sec     | 26.98 sec    |
+| API Key       | Required     | Not required |
 
 > Timings are from my individual test using the same prompt. They are not universal benchmarks.
 
 ---
 
-## 🔗 06 | TECHNOLOGY STACK
+## 🔗 07 | TECHNOLOGY STACK
 
-<div align="center">
+\<div align="center">
 
-| Technology | Role in StudyBuddy |
-|---|---|
-| 🐍 Python | Core programming language |
-| 🦜 LangChain | LLM integration and workflows |
-| ⚡ Groq | Cloud model provider |
-| 🦙 Ollama | Local model execution |
-| 🧠 GPT-OSS 120B | Cloud model |
-| 💻 Llama 3.2 | Local model |
-| 🔐 python-dotenv | Environment configuration |
-| 📦 Pydantic | Structured output and validation |
-| 💬 LangChain Messages | Conversation history management |
-| 🛠️ Git & GitHub | Version control |
+| Technology            | Role in StudyBuddy               |
+| --------------------- | -------------------------------- |
+| 🐍 Python             | Core programming language        |
+| 🦜 LangChain          | LLM integration and workflows    |
+| ⚡ Groq                | Cloud model provider             |
+| 🦙 Ollama             | Local model execution            |
+| 🧠 GPT-OSS 120B       | Cloud model                      |
+| 💻 Llama 3.2          | Local model                      |
+| 🔐 python-dotenv      | Environment configuration        |
+| 📦 Pydantic           | Structured output and validation |
+| 💬 LangChain Messages | Conversation history management  |
+| 🎈 Streamlit          | Interactive web application      |
+| 🎨 HTML & CSS         | Custom application styling       |
+| 🛠️ Git & GitHub      | Version control                  |
 
-</div>
+\</div>
 
 ---
 
-## 📁 07 | PROJECT STRUCTURE
+## 📁 08 | PROJECT STRUCTURE
 
 ```text
 studybuddy-14days/
+│
+├── assets/
+│   └── studybuddy-dashboard.png
 │
 ├── daily/
 │   ├── day01.md
@@ -310,6 +414,7 @@ studybuddy-14days/
 │
 ├── studybuddy/
 │   ├── __init__.py
+│   ├── app.py
 │   ├── llm.py
 │   ├── chains.py
 │   ├── schemas.py
@@ -323,7 +428,7 @@ studybuddy-14days/
 
 ---
 
-## ⚙️ 08 | GETTING STARTED
+## ⚙️ 09 | GETTING STARTED
 
 ### 1. Clone the repository
 
@@ -361,7 +466,21 @@ GROQ_API_KEY=your_groq_api_key
 
 Never upload your actual API key to GitHub.
 
-### 6. Run StudyBuddy
+### 6. Run the StudyBuddy Web Application
+
+From the project root directory, run:
+
+```bash
+python -m streamlit run studybuddy/app.py
+```
+
+The application will open in your browser at:
+
+```text
+http://localhost:8501
+```
+
+### 7. Run Individual Modules (Optional)
 
 To test the AI model:
 
@@ -369,13 +488,13 @@ To test the AI model:
 python -m studybuddy.llm
 ```
 
-To test the AI workflows, flashcards and interactive quiz:
+To test AI workflows:
 
 ```bash
 python -m studybuddy.chains
 ```
 
-To start the conversational StudyBuddy chatbot:
+To start the terminal chatbot:
 
 ```bash
 python -m studybuddy.chat
@@ -385,7 +504,7 @@ For local execution, install Ollama and download `llama3.2`. For cloud execution
 
 ---
 
-## 🔮 09 | WHAT'S NEXT?
+## 🔮 10 | WHAT'S NEXT?
 
 - [ ] Explore LangGraph and AI agent workflows.
 - [ ] Explore persistent memory across separate sessions.
@@ -395,7 +514,7 @@ For local execution, install Ollama and download `llama3.2`. For cloud execution
 
 ---
 
-## 🌱 10 | THE VISION
+## 🌱 11 | THE VISION
 
 To transform StudyBuddy into an intelligent learning companion that helps students:
 
@@ -408,7 +527,7 @@ To transform StudyBuddy into an intelligent learning companion that helps studen
 
 ---
 
-<div align="center">
+\<div align="center">
 
 # 💜 BUILDING STUDYBUDDY, ONE DAY AT A TIME!
 
@@ -418,4 +537,4 @@ Indian Data Club × Codebasics
 
 ⭐ If you find this project interesting, feel free to explore the repository!
 
-</div>
+\</div>
