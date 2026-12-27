@@ -330,7 +330,7 @@ Your AI-powered learning companion, now with an interactive web interface!
 
 <div align="center">
 
-<img src="assets/studybuddy-dashboard.png" width="100%" alt="StudyBuddy Dashboard"/>
+<img src="assets/Screenshot%202026-12-27%20200556.png" width="100%" alt="StudyBuddy Dashboard"/>
 
 *StudyBuddy – Day 07 Application Interface*
 
