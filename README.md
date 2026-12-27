@@ -13,13 +13,6 @@ Indian Data Club × Codebasics
 
 \<br/>
 
-
-
-
-
-\
-
-
 \</div>
 
 ---
@@ -51,8 +44,6 @@ Built step by step during the 14 Days of AI Agents Challenge, the project explor
 ### CURRENT PROGRESS
 
 # 07 / 14 DAYS
-
-
 
 `██████████░░░░░░░░░░` **50% Completed**
 
@@ -188,7 +179,8 @@ flowchart TD
 
 \</details>
 
-\<details> \<summary>🟢 DAY 03 – Open and Closed Models\</summary>
+\<details>
+\<summary>🟢 DAY 03 – Open and Closed Models\</summary>
 
 - Explored open-weight and closed models.
 - Installed Ollama and downloaded Llama 3.2.
@@ -198,7 +190,8 @@ flowchart TD
 
 \</details>
 
-\<details> \<summary>🟢 DAY 04 – Prompt Templates and First Chain\</summary>
+\<details>
+\<summary>🟢 DAY 04 – Prompt Templates and First Chain\</summary>
 
 - Learned reusable Prompt Templates.
 - Explored LCEL pipe syntax.
@@ -216,7 +209,8 @@ flowchart TD
 
 \</details>
 
-\<details> \<summary>🟢 DAY 05 – Structured Output with Pydantic\</summary>
+\<details>
+\<summary>🟢 DAY 05 – Structured Output with Pydantic\</summary>
 
 - Learned why structured output is important in AI applications.
 - Explored Pydantic `BaseModel` and `Field`.
@@ -278,7 +272,8 @@ Trimming helps control token usage and context length, but removing older messag
 
 \</details>
 
-\<details> \<summary>🟢 DAY 07 – Building the StudyBuddy Web Application\</summary>
+\<details>
+\<summary>🟢 DAY 07 – Building the StudyBuddy Web Application\</summary>
 
 - Learned how to convert a Python AI project into a web application using Streamlit.
 - Created the main application interface using `studybuddy/app.py`.
@@ -339,6 +334,10 @@ Streamlit makes it possible to transform Python-based AI workflows into interact
 ### Meet the StudyBuddy Web Application
 
 Your AI-powered learning companion, now with an interactive web interface!
+
+\</div>
+
+\<div align="center">
 
 
 
