@@ -1,5 +1,3 @@
-&#x20;\<div align="center">
-
 # 🚀 STUDYBUDDY
 
 ### ✨ Your AI-Powered Learning Companion 📚
@@ -8,12 +6,8 @@
 
 A hands-on AI learning project built during
 
-**14 Days of AI Agents Challenge**
+**14 Days of AI Agents Challenge**  
 Indian Data Club × Codebasics
-
-\<br/>
-
-\</div>
 
 ---
 
@@ -39,26 +33,30 @@ Built step by step during the 14 Days of AI Agents Challenge, the project explor
 
 ## 📊 02 | MY 14-DAY AI JOURNEY
 
-\<div align="center">
+### 🎯 CURRENT PROGRESS
 
-### CURRENT PROGRESS
+**07 / 14 DAYS COMPLETED**
 
-# 07 / 14 DAYS
+**50% — HALF WAY THROUGH THE CHALLENGE!**
 
-`██████████░░░░░░░░░░` **50% Completed**
+| Progress | Status |
+|:---|:---|
+| 🟪🟪🟪🟪🟪🟪🟪⬜⬜⬜⬜⬜⬜⬜ | **50%** |
+| Completed Days | **7** |
+| Remaining Days | **7** |
 
-\</div>
+### 🏆 LEARNING MILESTONES
 
-|  Day  | Learning Milestone               | Status |
-| :---: | -------------------------------- | :----: |
-|   01  | Introduction to AI Agents        |    ✅   |
-|   02  | LLM Basics & AI Personalities    |    ✅   |
-|   03  | Open & Closed Models             |    ✅   |
-|   04  | Prompt Templates & First Chain   |    ✅   |
-|   05  | Structured Output with Pydantic  |    ✅   |
-|   06  | Chat History & Short-Term Memory |    ✅   |
-|   07  | Streamlit Web Application        |    ✅   |
-| 08–14 | Upcoming AI Development          |    ⏳   |
+| Day | Learning Milestone | Status |
+|:---:|---|:---:|
+| 01 | Introduction to AI Agents | ✅ Completed |
+| 02 | LLM Basics & AI Personalities | ✅ Completed |
+| 03 | Open & Closed Models | ✅ Completed |
+| 04 | Prompt Templates & First Chain | ✅ Completed |
+| 05 | Structured Output with Pydantic | ✅ Completed |
+| 06 | Chat History & Short-Term Memory | ✅ Completed |
+| 07 | Streamlit Web Application | ✅ Completed |
+| 08–14 | Upcoming AI Development | ⏳ In Progress |
 
 ---
 
@@ -95,11 +93,6 @@ flowchart TD
     D --> E["🔄 Second Prompt Template"]
     E --> F["🤖 LLM"]
     F --> G["📌 3 Revision Points"]
-
-    style A fill:#dbeafe,stroke:#2563eb,color:#111827
-    style C fill:#ede9fe,stroke:#7c3aed,color:#111827
-    style F fill:#ede9fe,stroke:#7c3aed,color:#111827
-    style G fill:#dcfce7,stroke:#16a34a,color:#111827
 ```
 
 **Workflow:** Student Input → Explanation → Revision Points.
@@ -157,16 +150,18 @@ flowchart TD
 
 ## 📅 04 | LEARNING TIMELINE
 
-\<details> \<summary>🟢 DAY 01 – Introduction to AI Agents\</summary>
+<details>
+<summary>🟢 DAY 01 – Introduction to AI Agents</summary>
 
 - Understood AI agents vs traditional chatbots.
 - Explored the basic working of AI agents.
 - Selected StudyBuddy as the project.
 - Created the GitHub repository.
 
-\</details>
+</details>
 
-\<details> \<summary>🟢 DAY 02 – Understanding LLMs\</summary>
+<details>
+<summary>🟢 DAY 02 – Understanding LLMs</summary>
 
 - Learned Large Language Model fundamentals.
 - Connected Groq using LangChain.
@@ -177,10 +172,10 @@ flowchart TD
   - 🏏 Cricket Friend
 - Experimented with temperature 0 and 1.
 
-\</details>
+</details>
 
-\<details>
-\<summary>🟢 DAY 03 – Open and Closed Models\</summary>
+<details>
+<summary>🟢 DAY 03 – Open and Closed Models</summary>
 
 - Explored open-weight and closed models.
 - Installed Ollama and downloaded Llama 3.2.
@@ -188,10 +183,10 @@ flowchart TD
 - Implemented provider switching using `LLM_PROVIDER`.
 - Compared cloud and local model performance.
 
-\</details>
+</details>
 
-\<details>
-\<summary>🟢 DAY 04 – Prompt Templates and First Chain\</summary>
+<details>
+<summary>🟢 DAY 04 – Prompt Templates and First Chain</summary>
 
 - Learned reusable Prompt Templates.
 - Explored LCEL pipe syntax.
@@ -207,10 +202,10 @@ flowchart TD
 2. Temperature in LLMs
 3. Context Window
 
-\</details>
+</details>
 
-\<details>
-\<summary>🟢 DAY 05 – Structured Output with Pydantic\</summary>
+<details>
+<summary>🟢 DAY 05 – Structured Output with Pydantic</summary>
 
 - Learned why structured output is important in AI applications.
 - Explored Pydantic `BaseModel` and `Field`.
@@ -235,10 +230,10 @@ flowchart TD
 
 Pydantic validates the structure and constraints of AI-generated output, but it does not guarantee factual correctness. Generated questions and answer keys still need verification.
 
-\</details>
+</details>
 
-\<details>
-\<summary>🟢 DAY 06 – Chat History and Short-Term Memory\</summary>
+<details>
+<summary>🟢 DAY 06 – Chat History and Short-Term Memory</summary>
 
 - Learned that LLMs are stateless and do not automatically remember previous calls.
 - Explored `SystemMessage`, `HumanMessage` and `AIMessage`.
@@ -270,10 +265,10 @@ LLMs do not automatically remember previous conversations. Applications simulate
 
 Trimming helps control token usage and context length, but removing older messages can cause the AI to forget important information.
 
-\</details>
+</details>
 
-\<details>
-\<summary>🟢 DAY 07 – Building the StudyBuddy Web Application\</summary>
+<details>
+<summary>🟢 DAY 07 – Building the StudyBuddy Web Application</summary>
 
 - Learned how to convert a Python AI project into a web application using Streamlit.
 - Created the main application interface using `studybuddy/app.py`.
@@ -311,47 +306,43 @@ Trimming helps control token usage and context length, but removing older messag
 
 **Application Features:**
 
-| Feature    | Description                            |
-| ---------- | -------------------------------------- |
-| Chat       | Conversational AI learning assistant   |
-| Explain    | Topic explanations and revision points |
-| Flashcards | AI-generated study flashcards          |
-| Navigation | Sidebar-based learning mode selection  |
-| Interface  | Custom dark-themed Streamlit UI        |
+| Feature | Description |
+|---|---|
+| Chat | Conversational AI learning assistant |
+| Explain | Topic explanations and revision points |
+| Flashcards | AI-generated study flashcards |
+| Navigation | Sidebar-based learning mode selection |
+| Interface | Custom dark-themed Streamlit UI |
 
 **Key Learning:**
 
 Streamlit makes it possible to transform Python-based AI workflows into interactive web applications without building a separate frontend using traditional web development frameworks.
 
-\</details>
+</details>
 
 ---
 
 ## 🌟 05 | APPLICATION PREVIEW
 
-\<div align="center">
-
 ### Meet the StudyBuddy Web Application
 
 Your AI-powered learning companion, now with an interactive web interface!
 
-\</div>
+<div align="center">
 
-\<div align="center">
-
-
+<img src="assets/studybuddy-dashboard.png" width="100%" alt="StudyBuddy Dashboard"/>
 
 *StudyBuddy – Day 07 Application Interface*
 
-\</div>
+</div>
 
 ### Core Learning Modes
 
-| Mode           | What It Does                                         |
-| -------------- | ---------------------------------------------------- |
-| 💬 Chat        | Interact with your AI learning companion.            |
-| 📖 Explain     | Understand topics through AI-generated explanations. |
-| 🗂️ Flashcards | Generate five structured flashcards for revision.    |
+| Mode | What It Does |
+|---|---|
+| 💬 Chat | Interact with your AI learning companion. |
+| 📖 Explain | Understand topics through AI-generated explanations. |
+| 🗂️ Flashcards | Generate five structured flashcards for revision. |
 
 ---
 
@@ -359,12 +350,12 @@ Your AI-powered learning companion, now with an interactive web interface!
 
 A small experiment comparing cloud and local model execution.
 
-| Feature       | Groq         | Ollama       |
-| ------------- | ------------ | ------------ |
-| Model         | GPT-OSS 120B | Llama 3.2    |
-| Execution     | Cloud        | Local        |
-| Response Time | 1.23 sec     | 26.98 sec    |
-| API Key       | Required     | Not required |
+| Feature | Groq | Ollama |
+|---|---|---|
+| Model | GPT-OSS 120B | Llama 3.2 |
+| Execution | Cloud | Local |
+| Response Time | 1.23 sec | 26.98 sec |
+| API Key | Required | Not required |
 
 > Timings are from my individual test using the same prompt. They are not universal benchmarks.
 
@@ -372,24 +363,24 @@ A small experiment comparing cloud and local model execution.
 
 ## 🔗 07 | TECHNOLOGY STACK
 
-\<div align="center">
+<div align="center">
 
-| Technology            | Role in StudyBuddy               |
-| --------------------- | -------------------------------- |
-| 🐍 Python             | Core programming language        |
-| 🦜 LangChain          | LLM integration and workflows    |
-| ⚡ Groq                | Cloud model provider             |
-| 🦙 Ollama             | Local model execution            |
-| 🧠 GPT-OSS 120B       | Cloud model                      |
-| 💻 Llama 3.2          | Local model                      |
-| 🔐 python-dotenv      | Environment configuration        |
-| 📦 Pydantic           | Structured output and validation |
-| 💬 LangChain Messages | Conversation history management  |
-| 🎈 Streamlit          | Interactive web application      |
-| 🎨 HTML & CSS         | Custom application styling       |
-| 🛠️ Git & GitHub      | Version control                  |
+| Technology | Role in StudyBuddy |
+|---|---|
+| 🐍 Python | Core programming language |
+| 🦜 LangChain | LLM integration and workflows |
+| ⚡ Groq | Cloud model provider |
+| 🦙 Ollama | Local model execution |
+| 🧠 GPT-OSS 120B | Cloud model |
+| 💻 Llama 3.2 | Local model |
+| 🔐 python-dotenv | Environment configuration |
+| 📦 Pydantic | Structured output and validation |
+| 💬 LangChain Messages | Conversation history management |
+| 🎈 Streamlit | Interactive web application |
+| 🎨 HTML & CSS | Custom application styling |
+| 🛠️ Git & GitHub | Version control |
 
-\</div>
+</div>
 
 ---
 
@@ -526,7 +517,7 @@ To transform StudyBuddy into an intelligent learning companion that helps studen
 
 ---
 
-\<div align="center">
+<div align="center">
 
 # 💜 BUILDING STUDYBUDDY, ONE DAY AT A TIME!
 
@@ -536,4 +527,4 @@ Indian Data Club × Codebasics
 
 ⭐ If you find this project interesting, feel free to explore the repository!
 
-\</div>
+</div>
