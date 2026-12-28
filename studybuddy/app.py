@@ -1,8 +1,16 @@
 
 import streamlit as st
 
+from langchain_core.documents import Document
+
 from studybuddy.chat import chat, SYSTEM_MESSAGE
-from studybuddy.chains import study_chain, make_flashcards
+from studybuddy.chains import (
+    study_chain,
+    make_flashcards,
+    summarise_stuff,
+    summarise_map_reduce
+)
+from studybuddy.loaders import load_all
 
 
 # =====================================================
@@ -36,6 +44,12 @@ if "study_mode" not in st.session_state:
 if "last_topic" not in st.session_state:
     st.session_state.last_topic = ""
 
+if "document_summary" not in st.session_state:
+    st.session_state.document_summary = None
+
+if "summary_method" not in st.session_state:
+    st.session_state.summary_method = "Stuff"
+
 
 # =====================================================
 # NAVIGATION
@@ -47,6 +61,10 @@ def open_explain():
 
 def open_flashcards():
     st.session_state.study_mode = "Flashcards"
+
+
+def open_summarise():
+    st.session_state.study_mode = "Summarise"
 
 
 # =====================================================
@@ -413,7 +431,7 @@ with st.sidebar:
 
     mode = st.radio(
         "Study mode",
-        ["Chat", "Explain", "Flashcards"],
+        ["Chat", "Explain", "Flashcards", "Summarise"],
         key="study_mode",
         label_visibility="collapsed"
     )
@@ -442,6 +460,12 @@ with st.sidebar:
         "🗂️ Create Flashcards",
         use_container_width=True,
         on_click=open_flashcards
+    )
+
+    st.button(
+        "📚 Summarise My Notes",
+        use_container_width=True,
+        on_click=open_summarise
     )
 
     st.divider()
@@ -702,6 +726,164 @@ elif mode == "Flashcards":
 
                 st.html('<div class="section-eyebrow">REVEALED ANSWER</div>')
                 st.markdown(f"### {card.answer}")
+
+
+# =====================================================
+# DOCUMENT SUMMARISER MODE
+# =====================================================
+
+elif mode == "Summarise":
+
+    st.html('<div class="section-eyebrow">SMART DOCUMENT READING</div>')
+    st.html('<div class="section-heading">📚 Summarise my notes</div>')
+
+    st.html("""
+    <div class="section-description">
+        Turn lengthy study documents into clear,
+        easy-to-understand summaries using AI.
+    </div>
+    """)
+
+    st.html("""
+    <div class="feature-card">
+        <div class="feature-icon">📖</div>
+        <div class="feature-title">Your notes, made simpler</div>
+        <div class="feature-description">
+            StudyBuddy reads the PDF and text documents
+            in your data folder and transforms them into
+            useful revision summaries.
+        </div>
+    </div>
+    """)
+
+    st.write("")
+
+    st.markdown("### ⚙️ Choose your summarisation method")
+
+    summary_method = st.selectbox(
+        "Summarisation method",
+        ["Stuff", "Map-Reduce"],
+        key="summary_method_selector",
+        help=(
+            "Stuff combines document text into one prompt. "
+            "Map-Reduce summarises chunks and combines their summaries."
+        )
+    )
+
+    if summary_method == "Stuff":
+
+        st.info(
+            "✨ Stuff: Combines the document text and generates "
+            "a summary in one AI request."
+        )
+
+    else:
+
+        st.info(
+            "✨ Map-Reduce: Summarises document chunks separately "
+            "and combines them into one final summary."
+        )
+
+    if st.button(
+        "✨ Summarise My Notes",
+        use_container_width=True
+    ):
+
+        try:
+
+            with st.spinner("📚 Loading your study documents..."):
+
+                documents = load_all("data")
+
+            if not documents:
+
+                st.warning(
+                    "No PDF or text documents found. "
+                    "Please add files to your project's data folder."
+                )
+
+            else:
+
+                readable_documents = [
+                    doc for doc in documents
+                    if doc.page_content.strip()
+                ]
+
+                if not readable_documents:
+
+                    st.warning(
+                        "Your documents were loaded, "
+                        "but no readable text was found."
+                    )
+
+                else:
+
+                    st.success(
+                        f"Successfully loaded "
+                        f"{len(readable_documents)} document sections! 📄"
+                    )
+
+                    with st.spinner(
+                        "✨ StudyBuddy is preparing your summary. "
+                        "This may take a few minutes..."
+                    ):
+
+                        if summary_method == "Stuff":
+
+                            combined_text = "\n\n".join(
+                                doc.page_content
+                                for doc in readable_documents
+                            )
+
+                            summary_document = Document(
+                                page_content=combined_text[:6000],
+                                metadata={
+                                    "source": "StudyBuddy study notes"
+                                }
+                            )
+
+                            result = summarise_stuff(
+                                [summary_document]
+                            )
+
+                        else:
+
+                            result = summarise_map_reduce(
+                                readable_documents
+                            )
+
+                    st.session_state.document_summary = result
+                    st.session_state.summary_method = summary_method
+
+                    st.success("Your summary is ready! 🎉")
+
+        except Exception as e:
+
+            st.error(f"Could not summarise your notes: {e}")
+
+    if st.session_state.document_summary:
+
+        st.divider()
+
+        st.html(
+            '<div class="section-eyebrow">'
+            'YOUR AI-GENERATED SUMMARY'
+            '</div>'
+        )
+
+        st.subheader(
+            f"✨ {st.session_state.summary_method} Summary"
+        )
+
+        with st.container(border=True):
+
+            st.markdown(
+                st.session_state.document_summary
+            )
+
+        st.success(
+            "Your study notes have been summarised successfully! 💜"
+        )
 
 
 # =====================================================

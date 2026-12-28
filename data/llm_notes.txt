@@ -1,0 +1,33 @@
+LARGE LANGUAGE MODELS – MY STUDY NOTES
+
+1. What are LLMs?
+Large Language Models are artificial intelligence models trained on large amounts of text data. They can understand patterns in language and generate human-like text.
+
+2. How do LLMs work?
+LLMs process text as tokens and predict the next likely token based on the context they receive.
+
+3. What is a token?
+A token is a small unit of text. It can represent a word, part of a word, or a character.
+
+4. What is a Transformer?
+A Transformer is a neural network architecture that uses attention mechanisms to understand relationships between tokens.
+
+5. What is Prompt Engineering?
+Prompt Engineering means designing clear instructions to guide an AI model toward useful responses.
+
+6. Applications of LLMs:
+- Chatbots
+- Text summarisation
+- Question answering
+- Content generation
+- Code assistance
+- Educational applications
+
+7. Limitations:
+- LLMs can generate incorrect information.
+- They may produce biased responses.
+- They have context-window limitations.
+- Their responses need verification.
+
+8. What I learned:
+LLMs are powerful tools for processing and generating language. They can be integrated into applications using frameworks such as LangChain.

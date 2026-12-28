@@ -13,7 +13,7 @@ Indian Data Club × Codebasics
 
 ## 🌌 01 | ABOUT THE PROJECT
 
-StudyBuddy is an AI-powered learning companion designed to help students understand complex concepts through simple explanations, personalized revision notes, flashcards and interactive AI conversations.
+StudyBuddy is an AI-powered learning companion designed to help students understand complex concepts through simple explanations, personalized revision notes, flashcards, document summarisation and interactive AI conversations.
 
 Built step by step during the 14 Days of AI Agents Challenge, the project explores:
 
@@ -25,6 +25,7 @@ Built step by step during the 14 Days of AI Agents Challenge, the project explor
 - Structured Output with Pydantic
 - Conversational Memory and Chat History
 - AI-powered Learning Workflows
+- Document Loading and Summarisation
 - Streamlit Web Application Development
 
 > 💡 **Our Goal:** Make learning smarter, simpler and more interactive with AI.
@@ -35,15 +36,15 @@ Built step by step during the 14 Days of AI Agents Challenge, the project explor
 
 ### 🎯 CURRENT PROGRESS
 
-**07 / 14 DAYS COMPLETED**
+**08 / 14 DAYS COMPLETED**
 
-**50% — HALF WAY THROUGH THE CHALLENGE!**
+**57% — MORE THAN HALF WAY THROUGH THE CHALLENGE!**
 
 | Progress | Status |
 |:---|:---|
-| 🟪🟪🟪🟪🟪🟪🟪⬜⬜⬜⬜⬜⬜⬜ | **50%** |
-| Completed Days | **7** |
-| Remaining Days | **7** |
+| 🟪🟪🟪🟪🟪🟪🟪🟪⬜⬜⬜⬜⬜⬜ | **57%** |
+| Completed Days | **8** |
+| Remaining Days | **6** |
 
 ### 🏆 LEARNING MILESTONES
 
@@ -56,7 +57,8 @@ Built step by step during the 14 Days of AI Agents Challenge, the project explor
 | 05 | Structured Output with Pydantic | ✅ Completed |
 | 06 | Chat History & Short-Term Memory | ✅ Completed |
 | 07 | Streamlit Web Application | ✅ Completed |
-| 08–14 | Upcoming AI Development | ⏳ In Progress |
+| 08 | Document Loading & Summarisation | ✅ Completed |
+| 09–14 | Upcoming AI Development | ⏳ In Progress |
 
 ---
 
@@ -80,6 +82,10 @@ flowchart TD
     B --> K["💬 Chat"]
     B --> L["📖 Explain"]
     B --> M["🗂️ Flashcards"]
+    B --> N["📚 Summarise"]
+    N --> O["📄 PDF / TXT / Web"]
+    O --> P["📝 Stuff / Map-Reduce"]
+    P --> J
 ```
 
 ### Day 04 – My First AI Workflow
@@ -145,6 +151,29 @@ flowchart TD
 ```
 
 **Workflow:** Student → Streamlit Interface → Learning Mode → LangChain → AI Response → Web Application.
+
+### Day 08 – Document Loading & Summarisation Workflow
+
+```mermaid
+flowchart TD
+    A["👩‍🎓 Student"] --> B["🌐 StudyBuddy Streamlit App"]
+    B --> C["📚 Summarise My Notes"]
+    C --> D["📂 Document Loaders"]
+    D --> E["📄 PDF"]
+    D --> F["📝 TXT"]
+    D --> G["🌍 Web Page"]
+    E --> H["⚙️ LangChain Documents"]
+    F --> H
+    G --> H
+    H --> I{"Summarisation Method"}
+    I --> J["⚡ Stuff"]
+    I --> K["🔄 Map-Reduce"]
+    J --> L["📖 AI Summary"]
+    K --> L
+    L --> M["📱 Display in StudyBuddy"]
+```
+
+**Workflow:** Student → Document Loading → PDF / TXT / Web → Stuff or Map-Reduce → AI Summary → Streamlit Interface.
 
 ---
 
@@ -320,6 +349,78 @@ Streamlit makes it possible to transform Python-based AI workflows into interact
 
 </details>
 
+<details>
+<summary>🟢 DAY 08 – Document Loading & Summarisation</summary>
+
+- Learned how to load different document formats using LangChain document loaders.
+- Loaded PDF files using `PyPDFLoader`.
+- Loaded text files using `TextLoader`.
+- Loaded web pages using `WebBaseLoader`.
+- Inspected document counts, content and metadata.
+- Explored two document summarisation approaches: Stuff and Map-Reduce.
+- Integrated summarisation into the StudyBuddy Streamlit application.
+
+**📂 Documents Loaded:**
+
+- `llm_introduction.pdf`
+- `llm_notes.txt`
+- Large Language Model Wikipedia page.
+
+**⚡ Stuff Method**
+
+- Combined document content into a single prompt.
+- Generated a summary through one summarisation call.
+- Tested the approach using the LLM Wikipedia page.
+
+**🔄 Map-Reduce Method**
+
+- Divided PDF content into smaller chunks.
+- Generated summaries for individual chunks.
+- Combined the individual summaries into a final summary.
+
+**⏱️ Experiment Results**
+
+| Method | Document | Time Taken |
+|---|---|---:|
+| Stuff | Wikipedia LLM page | 153.07 seconds |
+| Map-Reduce | LLM introduction PDF | 311.38 seconds |
+
+**💡 Comparison and Key Learning**
+
+In this experiment, Stuff was approximately twice as fast as Map-Reduce. Stuff processes the combined content in one summarisation call, while Map-Reduce requires multiple calls to summarise and combine document chunks.
+
+Map-Reduce is useful for larger documents that may not fit into a single model context window.
+
+These timings are observations from my individual experiment, not universal benchmarks. The methods were tested on different documents, so the results are not a controlled performance comparison.
+
+**🌐 What I Built:**
+
+- Created `studybuddy/loaders.py`.
+- Implemented `load_all()` to load PDF and TXT files from the data folder.
+- Implemented `load_web_page()` for web content.
+- Added `summarise_chain` to the existing LangChain workflows.
+- Implemented Stuff and Map-Reduce summarisation.
+- Added a **Summarise My Notes** mode to the Streamlit app.
+- Integrated document loading and AI-generated summaries into StudyBuddy.
+
+**Application Features After Day 08:**
+
+| Feature | Description |
+|---|---|
+| Chat | Conversational AI learning assistant |
+| Explain | Topic explanations and revision points |
+| Flashcards | AI-generated study flashcards |
+| Summarise | Summarise PDF and TXT documents using Stuff or Map-Reduce |
+| Web Loading | Load web page content for summarisation |
+
+**Key Learning:**
+
+Document loaders make it possible to bring external information into an AI workflow. Stuff and Map-Reduce provide different approaches to summarising documents depending on their size and context requirements.
+
+**Day 08 Outcome:** Successfully integrated document loading and AI-powered summarisation into StudyBuddy! 🚀
+
+</details>
+
 ---
 
 ## 🌟 05 | APPLICATION PREVIEW
@@ -343,6 +444,7 @@ Your AI-powered learning companion, now with an interactive web interface!
 | 💬 Chat | Interact with your AI learning companion. |
 | 📖 Explain | Understand topics through AI-generated explanations. |
 | 🗂️ Flashcards | Generate five structured flashcards for revision. |
+| 📚 Summarise | Load and summarise PDF and TXT study documents. |
 
 ---
 
@@ -376,6 +478,9 @@ A small experiment comparing cloud and local model execution.
 | 🔐 python-dotenv | Environment configuration |
 | 📦 Pydantic | Structured output and validation |
 | 💬 LangChain Messages | Conversation history management |
+| 📄 PyPDF | PDF document loading |
+| 🌐 BeautifulSoup | Web page parsing support |
+| 📚 LangChain Community | PDF, text and web document loaders |
 | 🎈 Streamlit | Interactive web application |
 | 🎨 HTML & CSS | Custom application styling |
 | 🛠️ Git & GitHub | Version control |
@@ -390,7 +495,7 @@ A small experiment comparing cloud and local model execution.
 studybuddy-14days/
 │
 ├── assets/
-│   └── studybuddy-dashboard.png
+│   └── Screenshot 2026-12-27 200556.png
 │
 ├── daily/
 │   ├── day01.md
@@ -398,9 +503,13 @@ studybuddy-14days/
 │   ├── day03.md
 │   ├── day04.md
 │   ├── day05.md
-│   └── day06.md
+│   ├── day06.md
+│   ├── day07.md
+│   └── day08.md
 │
 ├── data/
+│   ├── llm_introduction.pdf
+│   └── llm_notes.txt
 │
 ├── studybuddy/
 │   ├── __init__.py
@@ -408,7 +517,8 @@ studybuddy-14days/
 │   ├── llm.py
 │   ├── chains.py
 │   ├── schemas.py
-│   └── chat.py
+│   ├── chat.py
+│   └── loaders.py
 │
 ├── .env.example
 ├── .gitignore
@@ -513,6 +623,7 @@ To transform StudyBuddy into an intelligent learning companion that helps studen
 - Revise important topics.
 - Learn through interactive AI experiences.
 - Practice concepts using AI-generated flashcards and quizzes.
+- Summarise information from different document sources.
 - Continue conversations with short-term conversational memory.
 
 ---
