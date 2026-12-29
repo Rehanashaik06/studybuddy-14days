@@ -26,6 +26,8 @@ Built step by step during the 14 Days of AI Agents Challenge, the project explor
 - Conversational Memory and Chat History
 - AI-powered Learning Workflows
 - Document Loading and Summarisation
+- Document Chunking and Embeddings
+- Semantic Similarity and Vector Representations
 - Streamlit Web Application Development
 
 > 💡 **Our Goal:** Make learning smarter, simpler and more interactive with AI.
@@ -36,15 +38,15 @@ Built step by step during the 14 Days of AI Agents Challenge, the project explor
 
 ### 🎯 CURRENT PROGRESS
 
-**08 / 14 DAYS COMPLETED**
+**09 / 14 DAYS COMPLETED**
 
-**57% — MORE THAN HALF WAY THROUGH THE CHALLENGE!**
+**64% — MORE THAN HALF WAY THROUGH THE CHALLENGE!**
 
 | Progress | Status |
 |:---|:---|
-| 🟪🟪🟪🟪🟪🟪🟪🟪⬜⬜⬜⬜⬜⬜ | **57%** |
-| Completed Days | **8** |
-| Remaining Days | **6** |
+| 🟪🟪🟪🟪🟪🟪🟪🟪🟪⬜⬜⬜⬜⬜ | **64%** |
+| Completed Days | **9** |
+| Remaining Days | **5** |
 
 ### 🏆 LEARNING MILESTONES
 
@@ -58,7 +60,8 @@ Built step by step during the 14 Days of AI Agents Challenge, the project explor
 | 06 | Chat History & Short-Term Memory | ✅ Completed |
 | 07 | Streamlit Web Application | ✅ Completed |
 | 08 | Document Loading & Summarisation | ✅ Completed |
-| 09–14 | Upcoming AI Development | ⏳ In Progress |
+| 09 | Document Chunking & Embeddings | ✅ Completed |
+| 10–14 | Upcoming AI Development | ⏳ In Progress |
 
 ---
 
@@ -174,6 +177,22 @@ flowchart TD
 ```
 
 **Workflow:** Student → Document Loading → PDF / TXT / Web → Stuff or Map-Reduce → AI Summary → Streamlit Interface.
+
+### Day 09 – Document Chunking & Embeddings Workflow
+
+```mermaid
+flowchart TD
+    A["👩‍🎓 Study Documents"] --> B["📄 Loaded Documents"]
+    B --> C["✂️ RecursiveCharacterTextSplitter"]
+    C --> D["🧩 Text Chunks"]
+    D --> E["Chunk Size: 1000<br/>Overlap: 200"]
+    E --> F["🤗 Hugging Face Embeddings"]
+    F --> G["🔢 Numerical Vector Representations"]
+    G --> H["📐 Cosine Similarity"]
+    H --> I["🔍 Semantic Relationships"]
+```
+
+**Workflow:** Documents → Recursive Chunking → Embedding Vectors → Cosine Similarity → Semantic Relationships.
 
 ---
 
@@ -421,6 +440,75 @@ Document loaders make it possible to bring external information into an AI workf
 
 </details>
 
+<details>
+<summary>🟢 DAY 09 – Document Chunking & Embeddings</summary>
+
+- Learned why documents need to be split into smaller chunks.
+- Explored `RecursiveCharacterTextSplitter`.
+- Experimented with chunk size and chunk overlap.
+- Used local Hugging Face sentence embeddings.
+- Converted text into numerical vector representations.
+- Used cosine similarity to compare semantic relationships.
+
+**Chunking Experiment**
+
+| Chunk Size | Overlap | Number of Chunks |
+|---:|---:|---:|
+| 300 | 200 | 3,999 |
+| 1000 | 200 | 546 |
+| 2000 | 200 | 279 |
+
+Chosen configuration: chunk size `1000` and overlap `200`, as a practical balance between manageable chunks and context preservation.
+
+**Embedding Model**
+
+- `sentence-transformers/all-MiniLM-L6-v2`
+- Used local Hugging Face embeddings and scikit-learn cosine similarity.
+
+**Cosine Similarity Results**
+
+| Sentence Pair | Score |
+|---|---:|
+| 1 vs 2 | 0.4292 |
+| 1 vs 3 | 0.4862 |
+| 1 vs 4 | 0.0569 |
+| 1 vs 5 | 0.0947 |
+| 1 vs 6 | 0.0968 |
+| 2 vs 3 | 0.2319 |
+| 2 vs 4 | 0.0349 |
+| 2 vs 5 | -0.0151 |
+| 2 vs 6 | 0.0675 |
+| 3 vs 4 | 0.0469 |
+| 3 vs 5 | 0.0871 |
+| 3 vs 6 | 0.1593 |
+| 4 vs 5 | 0.1088 |
+| 4 vs 6 | 0.0860 |
+| 5 vs 6 | 0.0020 |
+
+Six sentences were compared: three related to AI/LLMs and three unrelated topics. All 15 unique pairs were evaluated.
+
+**Interesting Observation**
+
+The highest similarity was `0.4862` between:
+
+- "Large language models generate human-like text."
+- "Generative AI can answer questions using language models."
+
+This scored higher than sentence pair 1 vs 2 (`0.4292`), demonstrating that embeddings can capture semantic relationships beyond exact keyword matching.
+
+**What I Built**
+
+- Created `studybuddy/kb.py`.
+- Implemented `split_docs(docs)` to split documents into chunks.
+- Implemented `get_embeddings()` to load the local Hugging Face embedding model.
+- Implemented `calculate_similarity(sentences)` to generate embeddings and calculate pairwise cosine similarity.
+- Created `test_day09.py` and `test_embeddings_day09.py` experiment scripts.
+- Added `daily/day09.md`.
+
+**Day 09 Outcome:** Successfully established the document chunking and embedding foundation for semantic search and retrieval-augmented generation! 🚀
+
+</details>
+
 ---
 
 ## 🌟 05 | APPLICATION PREVIEW
@@ -481,6 +569,9 @@ A small experiment comparing cloud and local model execution.
 | 📄 PyPDF | PDF document loading |
 | 🌐 BeautifulSoup | Web page parsing support |
 | 📚 LangChain Community | PDF, text and web document loaders |
+| ✂️ LangChain Text Splitters | Recursive document chunking |
+| 🤗 Hugging Face Embeddings | Local sentence vector generation |
+| 🧮 scikit-learn | Cosine similarity calculations |
 | 🎈 Streamlit | Interactive web application |
 | 🎨 HTML & CSS | Custom application styling |
 | 🛠️ Git & GitHub | Version control |
@@ -505,7 +596,8 @@ studybuddy-14days/
 │   ├── day05.md
 │   ├── day06.md
 │   ├── day07.md
-│   └── day08.md
+│   ├── day08.md
+│   └── day09.md
 │
 ├── data/
 │   ├── llm_introduction.pdf
@@ -518,11 +610,14 @@ studybuddy-14days/
 │   ├── chains.py
 │   ├── schemas.py
 │   ├── chat.py
-│   └── loaders.py
+│   ├── loaders.py
+│   └── kb.py
 │
 ├── .env.example
 ├── .gitignore
 ├── requirements.txt
+├── test_day09.py
+├── test_embeddings_day09.py
 └── README.md
 ```
 
@@ -625,6 +720,9 @@ To transform StudyBuddy into an intelligent learning companion that helps studen
 - Practice concepts using AI-generated flashcards and quizzes.
 - Summarise information from different document sources.
 - Continue conversations with short-term conversational memory.
+- Split and embed documents for semantic understanding.
+- Search study material using meaning rather than only exact keywords.
+- Build retrieval-augmented generation workflows grounded in trusted documents.
 
 ---
 
