@@ -1,12 +1,13 @@
 
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-from langchain_huggingface import HuggingFaceEmbeddings
+from langchain_ollama import OllamaEmbeddings
+from langchain_chroma import Chroma
 from sklearn.metrics.pairwise import cosine_similarity
 
 
-# ==========================================
-# 1. SPLIT DOCUMENTS INTO CHUNKS
-# ==========================================
+# =====================================================
+# 1. DOCUMENT CHUNKING
+# =====================================================
 
 def split_docs(docs, chunk_size=1000, chunk_overlap=200):
     """Split documents into smaller searchable chunks."""
@@ -17,65 +18,90 @@ def split_docs(docs, chunk_size=1000, chunk_overlap=200):
         separators=["\n\n", "\n", ". ", " ", ""]
     )
 
-    chunks = splitter.split_documents(docs)
-
-    return chunks
+    return splitter.split_documents(docs)
 
 
-# ==========================================
-# 2. LOAD LOCAL HUGGING FACE EMBEDDINGS
-# ==========================================
+# =====================================================
+# 2. LOAD LOCAL OLLAMA EMBEDDINGS
+# =====================================================
 
 def get_embeddings():
-    """Load a free local sentence embedding model."""
+    """Load local Nomic embedding model through Ollama."""
 
-    embeddings = HuggingFaceEmbeddings(
-        model_name="sentence-transformers/all-MiniLM-L6-v2",
-        model_kwargs={"device": "cpu"},
-        encode_kwargs={"normalize_embeddings": True}
+    return OllamaEmbeddings(
+        model="nomic-embed-text"
     )
 
-    return embeddings
 
-
-# ==========================================
+# =====================================================
 # 3. CALCULATE COSINE SIMILARITY
-# ==========================================
+# =====================================================
 
 def calculate_similarity(sentences):
-    """Generate embeddings and compare every sentence pair."""
+    """Generate embeddings and compare sentence pairs."""
+
+    embeddings = get_embeddings()
+    vectors = embeddings.embed_documents(sentences)
+
+    return cosine_similarity(vectors)
+
+
+# =====================================================
+# 4. BUILD PERSISTENT CHROMA INDEX
+# =====================================================
+
+def build_index(
+    docs,
+    persist_directory="./chroma_db",
+    collection_name="studybuddy"
+):
+    """Create or reuse a persistent Chroma knowledge base."""
 
     embeddings = get_embeddings()
 
-    vectors = embeddings.embed_documents(sentences)
+    store = Chroma(
+        collection_name=collection_name,
+        embedding_function=embeddings,
+        persist_directory=persist_directory
+    )
 
-    scores = cosine_similarity(vectors)
+    existing_ids = store.get(limit=1)["ids"]
 
-    return scores
+    if not existing_ids:
+        print("\nKnowledge base is empty.")
+        print("Creating document chunks and embeddings...")
+
+        chunks = split_docs(docs)
+
+        if not chunks:
+            raise ValueError("No document chunks found.")
+
+        store.add_documents(chunks)
+
+        print(f"Successfully indexed {len(chunks)} chunks!")
+
+    else:
+        print("\nExisting knowledge base found.")
+        print("Skipping indexing to prevent duplicates.")
+
+    print(f"Stored chunks: {store._collection.count()}")
+
+    return store
 
 
-# ==========================================
-# 4. QUICK TEST
-# ==========================================
+# =====================================================
+# 5. GET RETRIEVER
+# =====================================================
 
-if __name__ == "__main__":
+def get_retriever(store, k=4, search_type="similarity"):
+    """Return a similarity or MMR retriever."""
 
-    sentences = [
-        "Large language models generate human-like text.",
-        "LLMs are trained on large amounts of text data.",
-        "Generative AI can answer questions using language models.",
-        "Cricket is a popular sport played with a bat and ball.",
-        "The Earth revolves around the Sun.",
-        "Cooking requires ingredients and different techniques."
-    ]
+    if search_type not in ["similarity", "mmr"]:
+        raise ValueError(
+            "search_type must be 'similarity' or 'mmr'."
+        )
 
-    similarity_scores = calculate_similarity(sentences)
-
-    print("\nDAY 9 - COSINE SIMILARITY RESULTS\n")
-
-    for i in range(len(sentences)):
-        for j in range(i + 1, len(sentences)):
-            print(
-                f"Sentence {i + 1} vs Sentence {j + 1}: "
-                f"{similarity_scores[i][j]:.4f}"
-            )
+    return store.as_retriever(
+        search_type=search_type,
+        search_kwargs={"k": k}
+    )

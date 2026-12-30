@@ -28,6 +28,8 @@ Built step by step during the 14 Days of AI Agents Challenge, the project explor
 - Document Loading and Summarisation
 - Document Chunking and Embeddings
 - Semantic Similarity and Vector Representations
+- Persistent Vector Storage with ChromaDB
+- Semantic Search and Maximum Marginal Relevance (MMR)
 - Streamlit Web Application Development
 
 > 💡 **Our Goal:** Make learning smarter, simpler and more interactive with AI.
@@ -38,15 +40,15 @@ Built step by step during the 14 Days of AI Agents Challenge, the project explor
 
 ### 🎯 CURRENT PROGRESS
 
-**09 / 14 DAYS COMPLETED**
+**10 / 14 DAYS COMPLETED**
 
-**64% — MORE THAN HALF WAY THROUGH THE CHALLENGE!**
+**71% — MORE THAN TWO-THIRDS OF THE CHALLENGE COMPLETED!**
 
 | Progress | Status |
 |:---|:---|
-| 🟪🟪🟪🟪🟪🟪🟪🟪🟪⬜⬜⬜⬜⬜ | **64%** |
-| Completed Days | **9** |
-| Remaining Days | **5** |
+| 🟪🟪🟪🟪🟪🟪🟪🟪🟪🟪⬜⬜⬜⬜ | **71%** |
+| Completed Days | **10** |
+| Remaining Days | **4** |
 
 ### 🏆 LEARNING MILESTONES
 
@@ -61,7 +63,8 @@ Built step by step during the 14 Days of AI Agents Challenge, the project explor
 | 07 | Streamlit Web Application | ✅ Completed |
 | 08 | Document Loading & Summarisation | ✅ Completed |
 | 09 | Document Chunking & Embeddings | ✅ Completed |
-| 10–14 | Upcoming AI Development | ⏳ In Progress |
+| 10 | Persistent Vector Database & Semantic Search | ✅ Completed |
+| 11–14 | Upcoming AI Development | ⏳ In Progress |
 
 ---
 
@@ -193,6 +196,21 @@ flowchart TD
 ```
 
 **Workflow:** Documents → Recursive Chunking → Embedding Vectors → Cosine Similarity → Semantic Relationships.
+
+### Day 10 – Persistent Vector Database & Semantic Search
+
+```mermaid
+flowchart TD
+    A["📄 Documents (PDF / TXT / Web)"] --> B["📂 Document Loaders"]
+    B --> C["✂️ Text Chunking"]
+    C --> D["🧠 Ollama nomic-embed-text Embeddings"]
+    D --> E["🗄️ ChromaDB Vector Store"]
+    E --> F["🔍 Semantic Search / MMR Retriever"]
+    F --> G["📚 Relevant Context"]
+    G --> H["🤖 StudyBuddy AI Assistant"]
+```
+
+**Workflow:** Documents → Document Loaders → Text Chunking → Embedding Generation → ChromaDB Vector Store → Semantic Search / MMR Retriever → Relevant Context → StudyBuddy AI Assistant.
 
 ---
 
@@ -509,6 +527,63 @@ This scored higher than sentence pair 1 vs 2 (`0.4292`), demonstrating that embe
 
 </details>
 
+<details>
+<summary>🟢 DAY 10 – Vector Database & Semantic Search</summary>
+
+- Integrated ChromaDB as a persistent vector database for StudyBuddy's knowledge base.
+- Used Ollama's `nomic-embed-text` embedding model to generate vectors.
+- Generated 768-dimensional embeddings for document chunks.
+- Loaded **129 document pages** and indexed **546 document chunks**.
+- Stored the persistent knowledge base in `chroma_db/`.
+- Implemented similarity search and Maximal Marginal Relevance (MMR) retrieval.
+- Added source file and page metadata to retrieved search results.
+
+**Vector Database Configuration**
+
+- Vector store: **ChromaDB**
+- Embedding model: **Ollama nomic-embed-text**
+- Chunk size: **1,000 characters**
+- Chunk overlap: **200 characters**
+- Embedding dimensions: **768**
+
+**Semantic Search Experiments**
+
+Five test questions were used to evaluate retrieval:
+
+1. How are large language models trained?
+2. What is the role of tokens in language models?
+3. How do transformers process text?
+4. What is generative artificial intelligence?
+5. How can language models generate human-like responses?
+
+Four retrieved results were manually checked against their original documents. All four verified results were marked correct.
+
+**Retrieval Comparison**
+
+| Search Method | Result |
+|---|---|
+| Similarity search with K=2 | Returns two matching chunks and the strongest direct matches. |
+| Similarity search with K=6 | Returns more context, including additional passages that may be less relevant. |
+| MMR search with K=4 | Returns more diverse passages from different documents and pages. |
+
+**What I Built**
+
+- Added persistent ChromaDB integration in `studybuddy/kb.py`.
+- Built the Ollama embedding configuration for `nomic-embed-text`.
+- Added similarity and MMR retriever configuration.
+- Created `test_day10.py` for vector database and semantic search experiments.
+- Added `daily/day10.md`.
+
+**Key Learning**
+
+Semantic search retrieves information based on meaning rather than exact keyword matching. ChromaDB stores embeddings persistently, allowing the knowledge base to be reused without rebuilding it for every run.
+
+Day 9 experiments used Hugging Face embeddings, while Day 10 uses Ollama embeddings.
+
+**Day 10 Outcome:** Successfully created a persistent vector knowledge base and implemented semantic search and MMR retrieval for StudyBuddy! 🚀
+
+</details>
+
 ---
 
 ## 🌟 05 | APPLICATION PREVIEW
@@ -533,6 +608,7 @@ Your AI-powered learning companion, now with an interactive web interface!
 | 📖 Explain | Understand topics through AI-generated explanations. |
 | 🗂️ Flashcards | Generate five structured flashcards for revision. |
 | 📚 Summarise | Load and summarise PDF and TXT study documents. |
+| 🔍 Semantic Search | Retrieve relevant study passages using meaning-based search. |
 
 ---
 
@@ -571,7 +647,14 @@ A small experiment comparing cloud and local model execution.
 | 📚 LangChain Community | PDF, text and web document loaders |
 | ✂️ LangChain Text Splitters | Recursive document chunking |
 | 🤗 Hugging Face Embeddings | Local sentence vector generation |
+| 🤗 Hugging Face Sentence Transformers | `sentence-transformers/all-MiniLM-L6-v2` embedding experiments |
 | 🧮 scikit-learn | Cosine similarity calculations |
+| 🗄️ ChromaDB | Persistent vector database and semantic retrieval |
+| 🧩 nomic-embed-text | Ollama embedding model for 768-dimensional vectors |
+| 📄 PyPDFLoader | PDF document loading |
+| 📝 TextLoader | Text document loading |
+| 🌍 WebBaseLoader | Web page document loading |
+| ✂️ RecursiveCharacterTextSplitter | Chunking documents with configurable size and overlap |
 | 🎈 Streamlit | Interactive web application |
 | 🎨 HTML & CSS | Custom application styling |
 | 🛠️ Git & GitHub | Version control |
@@ -597,11 +680,15 @@ studybuddy-14days/
 │   ├── day06.md
 │   ├── day07.md
 │   ├── day08.md
-│   └── day09.md
+│   ├── day09.md
+│   └── day10.md
 │
 ├── data/
 │   ├── llm_introduction.pdf
-│   └── llm_notes.txt
+│   ├── llm_notes.txt
+│   ├── large-language-model.pdf
+│   ├── transformer.pdf
+│   └── generative-ai.pdf
 │
 ├── studybuddy/
 │   ├── __init__.py
@@ -616,8 +703,12 @@ studybuddy-14days/
 ├── .env.example
 ├── .gitignore
 ├── requirements.txt
+├── test_day08.py
+├── test_summarise_day08.py
 ├── test_day09.py
 ├── test_embeddings_day09.py
+├── test_day10.py
+├── chroma_db/
 └── README.md
 ```
 
@@ -699,7 +790,18 @@ For local execution, install Ollama and download `llama3.2`. For cloud execution
 
 ---
 
-## 🔮 10 | WHAT'S NEXT?
+## 🏅 10 | KEY ACHIEVEMENTS & LEARNING JOURNEY
+
+- **Day 7:** Built an interactive AI application with chat, topic explanations, flashcard generation, session state and a custom Streamlit interface.
+- **Day 8:** Added PDF, TXT and web document loading plus Stuff and Map-Reduce summarisation.
+- **Day 9:** Implemented document chunking, Hugging Face embeddings and cosine similarity experiments.
+- **Day 10:** Added a persistent ChromaDB vector database and meaning-based semantic retrieval with Ollama embeddings and MMR.
+
+StudyBuddy has evolved from a terminal-based AI chatbot into a document-aware learning companion that can explain concepts, maintain conversations, generate revision materials, summarise documents and retrieve relevant knowledge from a persistent vector store.
+
+---
+
+## 🔮 11 | WHAT'S NEXT?
 
 - [ ] Explore LangGraph and AI agent workflows.
 - [ ] Explore persistent memory across separate sessions.
@@ -709,7 +811,7 @@ For local execution, install Ollama and download `llama3.2`. For cloud execution
 
 ---
 
-## 🌱 11 | THE VISION
+## 🌱 12 | THE VISION
 
 To transform StudyBuddy into an intelligent learning companion that helps students:
 
