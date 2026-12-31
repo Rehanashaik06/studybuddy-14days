@@ -1,4 +1,3 @@
-
 import streamlit as st
 
 from langchain_core.documents import Document
@@ -11,6 +10,7 @@ from studybuddy.chains import (
     summarise_map_reduce
 )
 from studybuddy.loaders import load_all
+from studybuddy.rag import initialize_rag, ask_notes
 
 
 # =====================================================
@@ -49,6 +49,18 @@ if "document_summary" not in st.session_state:
 
 if "summary_method" not in st.session_state:
     st.session_state.summary_method = "Stuff"
+
+if "rag_result" not in st.session_state:
+    st.session_state.rag_result = None
+
+if "rag_question" not in st.session_state:
+    st.session_state.rag_question = ""
+
+
+@st.cache_resource(show_spinner=False)
+def get_rag_resources():
+    """Load the persistent knowledge base once and cache the RAG chain."""
+    return initialize_rag()
 
 
 # =====================================================
@@ -431,7 +443,7 @@ with st.sidebar:
 
     mode = st.radio(
         "Study mode",
-        ["Chat", "Explain", "Flashcards", "Summarise"],
+        ["Chat", "Explain", "Flashcards", "Summarise", "Ask My Notes"],
         key="study_mode",
         label_visibility="collapsed"
     )
@@ -887,6 +899,96 @@ elif mode == "Summarise":
 
 
 # =====================================================
+# ASK MY NOTES MODE (RAG)
+# =====================================================
+
+elif mode == "Ask My Notes":
+
+    st.html('<div class="section-eyebrow">RETRIEVAL-AUGMENTED GENERATION</div>')
+    st.html('<div class="section-heading">🔎 Ask my notes</div>')
+
+    st.html("""
+    <div class="section-description">
+        Ask questions about your study documents. StudyBuddy retrieves
+        relevant passages and answers using your notes, with source references.
+    </div>
+    """)
+
+    st.html("""
+    <div class="feature-card">
+        <div class="feature-icon">📚</div>
+        <div class="feature-title">Answers grounded in your documents</div>
+        <div class="feature-description">
+            StudyBuddy searches your indexed PDF and text notes,
+            answers from the retrieved information, and shows the
+            document sections used. If the notes do not contain the answer,
+            it should say so.
+        </div>
+    </div>
+    """)
+
+    st.write("")
+
+    with st.form("ask_my_notes_form"):
+        question = st.text_input(
+            "Your question",
+            placeholder="e.g. How are large language models trained?",
+            key="rag_question_input"
+        )
+        submitted = st.form_submit_button(
+            "✨ Ask my notes",
+            use_container_width=True
+        )
+
+    if submitted:
+        if not question.strip():
+            st.warning("Please enter a question.")
+        else:
+            try:
+                with st.spinner("📚 Searching your notes and preparing an answer..."):
+                    rag_chain, _ = get_rag_resources()
+                    st.session_state.rag_result = ask_notes(
+                        question,
+                        rag_chain
+                    )
+                    st.session_state.rag_question = question.strip()
+
+            except Exception as e:
+                st.error(f"Could not answer from your notes: {e}")
+
+    if st.session_state.rag_result:
+
+        st.divider()
+        st.html('<div class="section-eyebrow">STUDYBUDDY RESPONSE</div>')
+        st.subheader(f"💡 {st.session_state.rag_question}")
+
+        with st.container(border=True):
+            st.markdown(st.session_state.rag_result["answer"])
+
+        sources = st.session_state.rag_result.get("sources", [])
+
+        with st.expander(f"📖 Retrieved sources ({len(sources)})"):
+            if not sources:
+                st.info("No source sections were retrieved.")
+            else:
+                st.caption(
+                    "These are the document sections retrieved for this question. "
+                    "They may not all directly support the answer."
+                )
+
+                for index, source in enumerate(sources, start=1):
+                    st.markdown(
+                        f"**{index}. {source['source']} — Page {source['page']}**"
+                    )
+                    preview = source.get("content", "").strip()
+                    if preview:
+                        st.write(
+                            preview[:1200] + ("..." if len(preview) > 1200 else "")
+                        )
+                    st.divider()
+
+
+# =====================================================
 # FOOTER
 # =====================================================
 
@@ -894,7 +996,7 @@ st.divider()
 
 st.html("""
 <div class="footer">
-    <strong>💜 STUDYBUDDY v0.1</strong>
+    <strong>💜 STUDYBUDDY v0.2</strong>
     <br>
     Your personal AI-powered learning companion.
     <br>

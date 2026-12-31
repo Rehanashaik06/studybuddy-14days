@@ -30,6 +30,8 @@ Built step by step during the 14 Days of AI Agents Challenge, the project explor
 - Semantic Similarity and Vector Representations
 - Persistent Vector Storage with ChromaDB
 - Semantic Search and Maximum Marginal Relevance (MMR)
+- Retrieval-Augmented Generation (RAG)
+- Grounded Answers with Document Sources
 - Streamlit Web Application Development
 
 > 💡 **Our Goal:** Make learning smarter, simpler and more interactive with AI.
@@ -40,15 +42,15 @@ Built step by step during the 14 Days of AI Agents Challenge, the project explor
 
 ### 🎯 CURRENT PROGRESS
 
-**10 / 14 DAYS COMPLETED**
+**11 / 14 DAYS COMPLETED**
 
-**71% — MORE THAN TWO-THIRDS OF THE CHALLENGE COMPLETED!**
+**79% — MORE THAN THREE-QUARTERS OF THE CHALLENGE COMPLETED!**
 
 | Progress | Status |
 |:---|:---|
-| 🟪🟪🟪🟪🟪🟪🟪🟪🟪🟪⬜⬜⬜⬜ | **71%** |
-| Completed Days | **10** |
-| Remaining Days | **4** |
+| 🟪🟪🟪🟪🟪🟪🟪🟪🟪🟪🟪⬜⬜⬜ | **79%** |
+| Completed Days | **11** |
+| Remaining Days | **3** |
 
 ### 🏆 LEARNING MILESTONES
 
@@ -64,7 +66,8 @@ Built step by step during the 14 Days of AI Agents Challenge, the project explor
 | 08 | Document Loading & Summarisation | ✅ Completed |
 | 09 | Document Chunking & Embeddings | ✅ Completed |
 | 10 | Persistent Vector Database & Semantic Search | ✅ Completed |
-| 11–14 | Upcoming AI Development | ⏳ In Progress |
+| 11 | Retrieval-Augmented Generation (RAG) | ✅ Completed |
+| 12–14 | Upcoming AI Development | ⏳ In Progress |
 
 ---
 
@@ -211,6 +214,26 @@ flowchart TD
 ```
 
 **Workflow:** Documents → Document Loaders → Text Chunking → Embedding Generation → ChromaDB Vector Store → Semantic Search / MMR Retriever → Relevant Context → StudyBuddy AI Assistant.
+
+### Day 11 – Retrieval-Augmented Generation (RAG) Workflow
+
+```mermaid
+flowchart TD
+    A["👩‍🎓 Student Question"] --> B["🌐 Ask My Notes Mode"]
+    B --> C["🔍 ChromaDB Similarity Retriever"]
+    C --> D["🧩 Relevant Document Chunks"]
+    D --> E["📝 Retrieved Context + Source Metadata"]
+    E --> F["🤖 LangChain RAG Prompt"]
+    F --> G["⚡ Groq or Ollama LLM"]
+    G --> H{"Answer Supported by Notes?"}
+    H -->|"Yes"| I["💡 Grounded Answer"]
+    H -->|"No"| J["I don't know from these notes."]
+    I --> K["📖 Retrieved Sources with Page Numbers"]
+    J --> K
+    K --> L["📱 Streamlit Response"]
+```
+
+**Workflow:** Student Question → Semantic Retrieval → Relevant Document Chunks → Grounded RAG Answer or Refusal → Retrieved Sources with Page Numbers.
 
 ---
 
@@ -584,6 +607,55 @@ Day 9 experiments used Hugging Face embeddings, while Day 10 uses Ollama embeddi
 
 </details>
 
+<details>
+<summary>🟢 DAY 11 – Retrieval-Augmented Generation (RAG)</summary>
+
+- Built a RAG pipeline using LangChain and ChromaDB.
+- Retrieved relevant document chunks using semantic similarity search.
+- Generated answers grounded only in the personal notes available in the knowledge base.
+- Displayed retrieved document sources and page numbers.
+- Tested 5 answerable and 2 unanswerable questions.
+- All 5 answerable questions were tested successfully.
+- Both unanswerable questions correctly returned:
+
+  `I don't know from these notes.`
+
+**What I Built**
+
+- Created `studybuddy/rag.py`.
+- Implemented `format_docs()` to include source and page metadata in retrieved context.
+- Added a strict RAG prompt that allows answers only when supported by retrieved documents.
+- Created `create_rag_chain()` using LangChain and LCEL.
+- Implemented `initialize_rag()` to reuse or build the persistent ChromaDB knowledge base.
+- Added `ask_notes()` to return the answer and deduplicated source details.
+- Added the **Ask My Notes** mode to the Streamlit application.
+- Added an expandable retrieved sources section with filenames, page numbers and document previews.
+- Reused the existing ChromaDB knowledge base without duplicate indexing.
+- Upgraded StudyBuddy to **v0.2**.
+
+**RAG Configuration**
+
+- Retriever: ChromaDB similarity search
+- Retrieved chunks: 4
+- Answer generation: LangChain RAG chain with `temperature=0`
+- Context grounding: Retrieved document chunks only
+- Source metadata: Filename and human-readable page number
+
+**Testing Results**
+
+| Question Type | Questions Tested | Successful Results |
+|---|---:|---:|
+| Answerable | 5 | 5 |
+| Unanswerable | 2 | 2 |
+
+**Key Learning**
+
+RAG makes responses more reliable by retrieving relevant information before generation. A strict grounding prompt also lets the system acknowledge when the available notes do not contain enough information to answer.
+
+**Day 11 Outcome:** Successfully integrated grounded question-answering with source citations into StudyBuddy! 🚀
+
+</details>
+
 ---
 
 ## 🌟 05 | APPLICATION PREVIEW
@@ -609,6 +681,7 @@ Your AI-powered learning companion, now with an interactive web interface!
 | 🗂️ Flashcards | Generate five structured flashcards for revision. |
 | 📚 Summarise | Load and summarise PDF and TXT study documents. |
 | 🔍 Semantic Search | Retrieve relevant study passages using meaning-based search. |
+| 🔎 Ask My Notes | Answer questions from personal notes using RAG and display source references. |
 
 ---
 
@@ -651,6 +724,8 @@ A small experiment comparing cloud and local model execution.
 | 🧮 scikit-learn | Cosine similarity calculations |
 | 🗄️ ChromaDB | Persistent vector database and semantic retrieval |
 | 🧩 nomic-embed-text | Ollama embedding model for 768-dimensional vectors |
+| 🔎 Retrieval-Augmented Generation | Grounded answer generation using retrieved document context |
+| 🧩 RunnableParallel / LCEL | RAG retrieval and answer generation workflows |
 | 📄 PyPDFLoader | PDF document loading |
 | 📝 TextLoader | Text document loading |
 | 🌍 WebBaseLoader | Web page document loading |
@@ -681,7 +756,8 @@ studybuddy-14days/
 │   ├── day07.md
 │   ├── day08.md
 │   ├── day09.md
-│   └── day10.md
+│   ├── day10.md
+│   └── day11.md
 │
 ├── data/
 │   ├── llm_introduction.pdf
@@ -698,7 +774,8 @@ studybuddy-14days/
 │   ├── schemas.py
 │   ├── chat.py
 │   ├── loaders.py
-│   └── kb.py
+│   ├── kb.py
+│   └── rag.py
 │
 ├── .env.example
 ├── .gitignore
@@ -708,6 +785,7 @@ studybuddy-14days/
 ├── test_day09.py
 ├── test_embeddings_day09.py
 ├── test_day10.py
+├── test_day11.py
 ├── chroma_db/
 └── README.md
 ```
@@ -796,8 +874,9 @@ For local execution, install Ollama and download `llama3.2`. For cloud execution
 - **Day 8:** Added PDF, TXT and web document loading plus Stuff and Map-Reduce summarisation.
 - **Day 9:** Implemented document chunking, Hugging Face embeddings and cosine similarity experiments.
 - **Day 10:** Added a persistent ChromaDB vector database and meaning-based semantic retrieval with Ollama embeddings and MMR.
+- **Day 11:** Built a LangChain and ChromaDB RAG pipeline that answers from personal notes, refuses unsupported questions and displays document sources and page numbers.
 
-StudyBuddy has evolved from a terminal-based AI chatbot into a document-aware learning companion that can explain concepts, maintain conversations, generate revision materials, summarise documents and retrieve relevant knowledge from a persistent vector store.
+StudyBuddy has evolved from a terminal-based AI chatbot into a document-aware learning companion that can explain concepts, maintain conversations, generate revision materials, summarise documents, retrieve relevant knowledge and answer grounded questions from personal notes. The application is now **StudyBuddy v0.2**.
 
 ---
 
