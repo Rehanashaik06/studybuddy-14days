@@ -33,6 +33,8 @@ Built step by step during the 14 Days of AI Agents Challenge, the project explor
 - Retrieval-Augmented Generation (RAG)
 - Grounded Answers with Document Sources
 - Streamlit Web Application Development
+- Visual AI Workflow Automation with n8n
+- Wikipedia API Integration and LLM-Powered Workflow Outputs
 
 > 💡 **Our Goal:** Make learning smarter, simpler and more interactive with AI.
 
@@ -42,15 +44,15 @@ Built step by step during the 14 Days of AI Agents Challenge, the project explor
 
 ### 🎯 CURRENT PROGRESS
 
-**11 / 14 DAYS COMPLETED**
+**12 / 14 DAYS COMPLETED**
 
-**79% — MORE THAN THREE-QUARTERS OF THE CHALLENGE COMPLETED!**
+**86% — WELL OVER THREE-QUARTERS OF THE CHALLENGE COMPLETED!**
 
 | Progress | Status |
 |:---|:---|
-| 🟪🟪🟪🟪🟪🟪🟪🟪🟪🟪🟪⬜⬜⬜ | **79%** |
-| Completed Days | **11** |
-| Remaining Days | **3** |
+| 🟪🟪🟪🟪🟪🟪🟪🟪🟪🟪🟪🟪⬜⬜ | **86%** |
+| Completed Days | **12** |
+| Remaining Days | **2** |
 
 ### 🏆 LEARNING MILESTONES
 
@@ -67,7 +69,8 @@ Built step by step during the 14 Days of AI Agents Challenge, the project explor
 | 09 | Document Chunking & Embeddings | ✅ Completed |
 | 10 | Persistent Vector Database & Semantic Search | ✅ Completed |
 | 11 | Retrieval-Augmented Generation (RAG) | ✅ Completed |
-| 12–14 | Upcoming AI Development | ⏳ In Progress |
+| 12 | Introduction to n8n & Visual AI Workflows | ✅ Completed |
+| 13–14 | Upcoming AI Development | ⏳ In Progress |
 
 ---
 
@@ -234,6 +237,23 @@ flowchart TD
 ```
 
 **Workflow:** Student Question → Semantic Retrieval → Relevant Document Chunks → Grounded RAG Answer or Refusal → Retrieved Sources with Page Numbers.
+
+### Day 12 – n8n Visual AI Workflow
+
+```mermaid
+flowchart TD
+    A["▶️ Manual Trigger"] --> B["🌐 HTTP Request"]
+    B --> C["📰 Wikipedia REST API<br/>Transformer article"]
+    C --> D["✂️ Edit Fields"]
+    D --> E["📋 Extracted Title + Article Extract"]
+    E --> F["🧠 Basic LLM Chain"]
+    G["⚡ Groq Chat Model<br/>openai/gpt-oss-120b"] --> F
+    F --> H["✅ Exactly 3 Beginner-Friendly Bullet Points"]
+```
+
+**Workflow:** Manual Trigger → HTTP Request → Edit Fields → Basic LLM Chain, with Groq Chat Model providing the LLM for the chain.
+
+StudyBuddy now includes both Python-based AI pipelines and visual AI workflow automation using n8n.
 
 ---
 
@@ -656,6 +676,55 @@ RAG makes responses more reliable by retrieving relevant information before gene
 
 </details>
 
+<details>
+<summary>🟢 DAY 12 – Introduction to n8n & Visual AI Workflows</summary>
+
+- Explored n8n, a visual workflow automation platform.
+- Created the first StudyBuddy workflow using n8n Cloud.
+- Built a four-node workflow:
+
+**Manual Trigger → HTTP Request → Edit Fields → Basic LLM Chain**
+
+- Connected Groq Chat Model to the Basic LLM Chain.
+- Used the Wikipedia REST API to retrieve the Transformer (deep learning) article.
+- Used JSON expressions:
+
+  - `{{ $json.title }}`
+  - `{{ $json.extract.slice(0, 800) }}`
+
+- Extracted the article title and content using Edit Fields.
+- Integrated my existing Groq account.
+- Used `openai/gpt-oss-120b` as the LLM model.
+- Successfully executed the complete workflow.
+- Generated exactly three beginner-friendly bullet points about Transformer architecture using real LLM output.
+
+**What I Built**
+
+- Created `n8n/day12-intro-workflow.json`.
+- Added the workflow documentation in `daily/day12.md`.
+- Connected a Manual Trigger to an HTTP Request.
+- Used Edit Fields to extract the Wikipedia title and a limited article extract.
+- Added a Basic LLM Chain with the Groq Chat Model.
+- Prompted the model to return exactly three relevant bullet points.
+
+**Workflow Nodes**
+
+| Node | Purpose |
+|---|---|
+| Manual Trigger | Starts the workflow manually |
+| HTTP Request | Retrieves the Transformer article summary from Wikipedia |
+| Edit Fields | Extracts the title and first 800 characters of the article extract |
+| Basic LLM Chain | Sends the article content to the Groq language model |
+| Groq Chat Model | Provides `openai/gpt-oss-120b` for the LLM chain |
+
+**Key Learning**
+
+Python-based AI pipelines in StudyBuddy are implemented programmatically, while n8n provides a visual way to connect APIs, transform JSON data and integrate LLMs. Both approaches can be combined to build more flexible AI workflows.
+
+**Day 12 Outcome:** Successfully built and executed a visual AI workflow in n8n Cloud for StudyBuddy! 🚀
+
+</details>
+
 ---
 
 ## 🌟 05 | APPLICATION PREVIEW
@@ -682,6 +751,7 @@ Your AI-powered learning companion, now with an interactive web interface!
 | 📚 Summarise | Load and summarise PDF and TXT study documents. |
 | 🔍 Semantic Search | Retrieve relevant study passages using meaning-based search. |
 | 🔎 Ask My Notes | Answer questions from personal notes using RAG and display source references. |
+| 🔄 Visual AI Workflows | Automate API retrieval and LLM generation through n8n nodes and Groq. |
 
 ---
 
@@ -732,6 +802,9 @@ A small experiment comparing cloud and local model execution.
 | ✂️ RecursiveCharacterTextSplitter | Chunking documents with configurable size and overlap |
 | 🎈 Streamlit | Interactive web application |
 | 🎨 HTML & CSS | Custom application styling |
+| 🔄 n8n | Visual workflow automation platform |
+| 🌐 Wikipedia REST API | Retrieved the Transformer (deep learning) article |
+| 🔗 Groq Chat Model Node | Connected `openai/gpt-oss-120b` to n8n Basic LLM Chain |
 | 🛠️ Git & GitHub | Version control |
 
 </div>
@@ -757,7 +830,8 @@ studybuddy-14days/
 │   ├── day08.md
 │   ├── day09.md
 │   ├── day10.md
-│   └── day11.md
+│   ├── day11.md
+│   └── day12.md
 │
 ├── data/
 │   ├── llm_introduction.pdf
@@ -776,6 +850,9 @@ studybuddy-14days/
 │   ├── loaders.py
 │   ├── kb.py
 │   └── rag.py
+│
+├── n8n/
+│   └── day12-intro-workflow.json
 │
 ├── .env.example
 ├── .gitignore
@@ -875,8 +952,9 @@ For local execution, install Ollama and download `llama3.2`. For cloud execution
 - **Day 9:** Implemented document chunking, Hugging Face embeddings and cosine similarity experiments.
 - **Day 10:** Added a persistent ChromaDB vector database and meaning-based semantic retrieval with Ollama embeddings and MMR.
 - **Day 11:** Built a LangChain and ChromaDB RAG pipeline that answers from personal notes, refuses unsupported questions and displays document sources and page numbers.
+- **Day 12:** Built and successfully executed a visual AI workflow in n8n that retrieves the Transformer article from Wikipedia, extracts key fields and generates exactly three beginner-friendly bullet points through Groq's `openai/gpt-oss-120b` model.
 
-StudyBuddy has evolved from a terminal-based AI chatbot into a document-aware learning companion that can explain concepts, maintain conversations, generate revision materials, summarise documents, retrieve relevant knowledge and answer grounded questions from personal notes. The application is now **StudyBuddy v0.2**.
+StudyBuddy has evolved from a terminal-based AI chatbot into a document-aware learning companion that can explain concepts, maintain conversations, generate revision materials, summarise documents, retrieve relevant knowledge and answer grounded questions from personal notes. It now includes both Python-based AI pipelines and visual AI workflow automation using n8n. The application is now **StudyBuddy v0.2**.
 
 ---
 
@@ -904,6 +982,7 @@ To transform StudyBuddy into an intelligent learning companion that helps studen
 - Split and embed documents for semantic understanding.
 - Search study material using meaning rather than only exact keywords.
 - Build retrieval-augmented generation workflows grounded in trusted documents.
+- Connect APIs, data transformations and LLMs through visual AI workflows.
 
 ---
 
