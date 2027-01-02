@@ -44,15 +44,15 @@ Built step by step during the 14 Days of AI Agents Challenge, the project explor
 
 ### 🎯 CURRENT PROGRESS
 
-**12 / 14 DAYS COMPLETED**
+**13 / 14 DAYS COMPLETED**
 
-**86% — WELL OVER THREE-QUARTERS OF THE CHALLENGE COMPLETED!**
+**93% — ALMOST AT THE FINISH LINE!**
 
 | Progress | Status |
 |:---|:---|
-| 🟪🟪🟪🟪🟪🟪🟪🟪🟪🟪🟪🟪⬜⬜ | **86%** |
-| Completed Days | **12** |
-| Remaining Days | **2** |
+| 🟪🟪🟪🟪🟪🟪🟪🟪🟪🟪🟪🟪🟪⬜ | **93%** |
+| Completed Days | **13** |
+| Remaining Days | **1** |
 
 ### 🏆 LEARNING MILESTONES
 
@@ -70,7 +70,8 @@ Built step by step during the 14 Days of AI Agents Challenge, the project explor
 | 10 | Persistent Vector Database & Semantic Search | ✅ Completed |
 | 11 | Retrieval-Augmented Generation (RAG) | ✅ Completed |
 | 12 | Introduction to n8n & Visual AI Workflows | ✅ Completed |
-| 13–14 | Upcoming AI Development | ⏳ In Progress |
+| 13 | Autonomous AI Agent in n8n | ✅ Completed |
+| 14 | Upcoming AI Development | ⏳ In Progress |
 
 ---
 
@@ -254,6 +255,27 @@ flowchart TD
 **Workflow:** Manual Trigger → HTTP Request → Edit Fields → Basic LLM Chain, with Groq Chat Model providing the LLM for the chain.
 
 StudyBuddy now includes both Python-based AI pipelines and visual AI workflow automation using n8n.
+
+---
+
+### Day 13 – Autonomous AI Agent Workflow
+
+```mermaid
+flowchart TD
+    A["💬 Chat Trigger"] --> B["🤖 AI Agent"]
+    B --> C["⚡ Groq Chat Model<br/>openai/gpt-oss-120b"]
+    B --> D["🧠 Simple Memory<br/>Context Window: 5"]
+    B --> E{"Choose a Tool"}
+    E --> F["🌐 Wikipedia"]
+    E --> G["🧮 Calculator"]
+    F --> H["📚 Background Information"]
+    G --> I["🔢 Calculated Result"]
+    H --> B
+    I --> B
+    B --> J["💡 Beginner-Friendly Response"]
+```
+
+**Workflow:** Chat Trigger → AI Agent → Groq Chat Model + Simple Memory + Tool Selection → StudyBuddy Response.
 
 ---
 
@@ -725,6 +747,52 @@ Python-based AI pipelines in StudyBuddy are implemented programmatically, while 
 
 </details>
 
+<details>
+<summary>🟢 DAY 13 – Autonomous AI Agent in n8n</summary>
+
+- Built **StudyBuddy v0.3 – Autonomous AI Agent** in n8n.
+- Connected a Chat Trigger to an AI Agent.
+- Added the Groq Chat Model using `openai/gpt-oss-120b`.
+- Added Simple Memory with a context window length of 5.
+- Connected Wikipedia and Calculator tools to the AI Agent.
+- Created a custom StudyBuddy system message for beginner-friendly explanations.
+- Tested four messages in one conversation session.
+
+**What I Built**
+
+- Created `n8n/day13-studybuddy-agent.json`.
+- Added the workflow documentation in `daily/day13.md`.
+- Configured the Chat Trigger as the entry point.
+- Configured the AI Agent to choose tools dynamically.
+- Added memory and tool sub-nodes to the agent.
+
+**Verified Agent Behaviour**
+
+| Test | Verified Result |
+|---|---|
+| Attention mechanisms | The agent recalled "attention mechanisms" during the later memory check |
+| 512 × 512 | The Calculator returned 262,144 |
+| Transformer paper | The answer was answered correctly; Wikipedia returned an unrelated page |
+| Memory recall | Simple Memory recalled the topic "attention mechanisms" |
+
+- Executed four messages in the same conversation session.
+- Inspector execution logs showed the agent's tool calls and memory behaviour.
+- The Calculator successfully returned 262,144 for 512 × 512.
+- Simple Memory successfully recalled the topic "attention mechanisms".
+
+**Improvement Areas**
+
+- For the Transformer paper question, Wikipedia selected an unrelated page instead of the expected Transformer paper. Retrieval quality needs improvement.
+- One response exceeded the 150-word limit specified in the system message.
+
+**Key Learning**
+
+The difference between a fixed **Basic LLM Chain** and an autonomous **AI Agent** is control. A Basic LLM Chain follows a fixed workflow with a single prompt and model call, while an AI Agent can inspect the user's request, choose an attached tool when needed, use memory and decide the next step at runtime.
+
+**Day 13 Outcome:** Successfully built and tested StudyBuddy v0.3 as an autonomous AI Agent with memory and tool use in n8n! 🚀
+
+</details>
+
 ---
 
 ## 🌟 05 | APPLICATION PREVIEW
@@ -831,7 +899,8 @@ studybuddy-14days/
 │   ├── day09.md
 │   ├── day10.md
 │   ├── day11.md
-│   └── day12.md
+│   ├── day12.md
+│   └── day13.md
 │
 ├── data/
 │   ├── llm_introduction.pdf
@@ -852,7 +921,8 @@ studybuddy-14days/
 │   └── rag.py
 │
 ├── n8n/
-│   └── day12-intro-workflow.json
+│   ├── day12-intro-workflow.json
+│   └── day13-studybuddy-agent.json
 │
 ├── .env.example
 ├── .gitignore
@@ -953,8 +1023,9 @@ For local execution, install Ollama and download `llama3.2`. For cloud execution
 - **Day 10:** Added a persistent ChromaDB vector database and meaning-based semantic retrieval with Ollama embeddings and MMR.
 - **Day 11:** Built a LangChain and ChromaDB RAG pipeline that answers from personal notes, refuses unsupported questions and displays document sources and page numbers.
 - **Day 12:** Built and successfully executed a visual AI workflow in n8n that retrieves the Transformer article from Wikipedia, extracts key fields and generates exactly three beginner-friendly bullet points through Groq's `openai/gpt-oss-120b` model.
+- **Day 13:** Built StudyBuddy v0.3 as an autonomous n8n AI Agent with Groq's `openai/gpt-oss-120b`, Simple Memory, Wikipedia and Calculator tools, and verified calculator, memory and execution-log behaviour.
 
-StudyBuddy has evolved from a terminal-based AI chatbot into a document-aware learning companion that can explain concepts, maintain conversations, generate revision materials, summarise documents, retrieve relevant knowledge and answer grounded questions from personal notes. It now includes both Python-based AI pipelines and visual AI workflow automation using n8n. The application is now **StudyBuddy v0.2**.
+StudyBuddy has evolved from a terminal-based AI chatbot into a document-aware learning companion that can explain concepts, maintain conversations, generate revision materials, summarise documents, retrieve relevant knowledge and answer grounded questions from personal notes. It now includes both Python-based AI pipelines and visual AI workflow automation using n8n, including an autonomous agent that can choose tools and use memory. The application is now **StudyBuddy v0.3**.
 
 ---
 
@@ -963,7 +1034,7 @@ StudyBuddy has evolved from a terminal-based AI chatbot into a document-aware le
 - [ ] Explore LangGraph and AI agent workflows.
 - [ ] Explore persistent memory across separate sessions.
 - [ ] Develop more student-focused learning features.
-- [ ] Explore tool calling and agent capabilities.
+- [x] Explore tool calling and agent capabilities.
 - [ ] Continue building StudyBuddy throughout the challenge.
 
 ---
